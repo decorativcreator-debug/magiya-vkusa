@@ -183,7 +183,7 @@
                 </div>
             </div>
 
-            <!-- Переключатель экранов (вкладка Админ видна ТОЛЬКО владельцам) -->
+            <!-- Навигация (вкладка Админ скрыта для всех клиентов и открывается только через /admin) -->
             <nav class="flex items-center bg-[#ebe0d0] p-1 rounded-xl border border-[#b08346]/25 text-xs font-medium">
                 <button type="button" id="nav-client" onclick="switchView('client')" class="px-3.5 py-1.5 rounded-lg transition-all bg-[#2b231b] text-[#f9f3e8] font-bold shadow-sm cursor-pointer">
                     🍽️ Меню
@@ -211,7 +211,7 @@
                         Мин. работа повара: 1 000 000 IDR
                     </span>
                     <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-700/12 text-emerald-800 border border-emerald-700/25">
-                        🎁 От 3,5 млн IDR: закупка 0 IDR и доставка −50%
+                        🎁 От 3,5 млн IDR: закупка продуктов бесплатно (0 IDR)
                     </span>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
@@ -228,7 +228,6 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <!-- Дни заготовок -->
                 <div class="bg-[#f3eadb] rounded-xl p-2.5 border border-[#b08346]/18">
                     <div class="flex items-center justify-between mb-1.5">
                         <span class="text-[10px] font-editorial font-bold text-[#726658] uppercase tracking-wider">Срок заготовок</span>
@@ -237,7 +236,6 @@
                     <div class="flex items-center justify-between gap-1" id="days-selector"></div>
                 </div>
 
-                <!-- Количество персон -->
                 <div class="bg-[#f3eadb] rounded-xl p-2.5 border border-[#b08346]/18">
                     <div class="text-[10px] font-editorial font-bold text-[#726658] uppercase tracking-wider mb-1.5">Персоны</div>
                     <div class="flex items-center justify-between">
@@ -250,7 +248,6 @@
                     </div>
                 </div>
 
-                <!-- Район и режим готовки -->
                 <div class="bg-[#f3eadb] rounded-xl p-2.5 border border-[#b08346]/18 flex flex-col justify-between gap-1.5">
                     <div class="flex items-center justify-between gap-2">
                         <label for="district-select" class="text-[10px] font-editorial font-bold text-[#726658] uppercase tracking-wider">Район</label>
@@ -271,8 +268,6 @@
 
         <!-- ==================== ЭКРАН 1: АВТОРСКОЕ МЕНЮ (ДЛЯ КЛИЕНТА) ==================== -->
         <div id="view-client" class="fade-in">
-
-            <!-- Обложка меню -->
             <section class="relative overflow-hidden rounded-3xl border border-[#b08346]/35 bg-gradient-to-b from-[#fffdf8] via-[#f7efe2] to-[#efe3cf] px-5 py-7 sm:py-9 mb-5 text-center shadow-md">
                 <svg class="pointer-events-none absolute -top-2 -left-2 w-28 sm:w-40 opacity-30 text-[#9e6f34]" viewBox="0 0 160 120" fill="none">
                     <path d="M5 10 C45 35, 95 55, 145 95" stroke="currentColor" stroke-width="1.4"/>
@@ -362,7 +357,6 @@
             <!-- Полное меню -->
             <div id="menu-grid" class="space-y-7"></div>
 
-            <!-- Нижняя подпись меню -->
             <div class="mt-8 text-center pb-4">
                 <div class="inline-flex items-center gap-3 text-[10px] font-editorial font-semibold uppercase tracking-[0.24em] text-[#7d6f5e]">
                     <span class="h-px w-10 bg-[#9e6f34]/40"></span>
@@ -382,15 +376,14 @@
             </div>
 
             <div id="cart-content" class="space-y-5">
-                <!-- ВИЗУАЛИЗАЦИЯ КОНТЕЙНЕРОВ -->
                 <section class="travertine-tabletop rounded-3xl p-4 sm:p-6 shadow-md border border-[#b08346]/30 overflow-hidden">
                     <div class="flex flex-col md:flex-row items-center justify-between gap-3 mb-5">
                         <div class="text-center md:text-left">
                             <div class="font-editorial text-[10px] font-bold uppercase tracking-[0.25em] text-[#8d5f25]">Сформированный заказ</div>
-                            <h2 id="prep-grid-title" class="font-luxury text-2xl sm:text-3xl font-bold text-[#231d17] leading-tight">
+                            <h2 class="font-luxury text-2xl sm:text-3xl font-bold text-[#231d17] leading-tight">
                                 Ваш Meal Prep в контейнерах
                             </h2>
-                            <div id="prep-grid-subtitle" class="text-xs text-[#5c5043] mt-0.5">
+                            <div class="text-xs text-[#5c5043] mt-0.5">
                                 ⚡ Готовые порции (вид сверху) для разогревания в микроволновке или аэрогриле
                             </div>
                         </div>
@@ -417,7 +410,7 @@
 
                     <div id="meal-prep-visual-grid"></div>
 
-                    <div id="prep-grid-legend" class="mt-5 pt-3 border-t border-[#b08346]/25 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#5c5043]">
+                    <div class="mt-5 pt-3 border-t border-[#b08346]/25 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#5c5043]">
                         <div class="flex flex-wrap items-center gap-3">
                             <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-white border border-[#b08346]/50 inline-block"></span> Прозрачный контейнер: СВЧ / аэрогриль</span>
                             <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-300 border border-slate-500 inline-block"></span> Фольгированная форма: сразу в духовку</span>
@@ -427,7 +420,6 @@
                     </div>
                 </section>
 
-                <!-- НИЖНЯЯ ЧАСТЬ КОРЗИНЫ -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
                     <div class="lg:col-span-7 space-y-4">
                         <div class="bg-[#fcf8f1] rounded-2xl shadow-sm border border-[#b08346]/25 p-4">
@@ -514,7 +506,7 @@
                                     </div>
                                     <div id="sum-logistics-detail" class="text-[11px] text-[#726658] mt-0.5">—</div>
                                     <div id="sum-promo-banner" class="mt-1.5 text-[11px] font-semibold text-[#8d5f25] bg-[#fffdf9] px-2.5 py-1.5 rounded-lg border border-[#b08346]/25">
-                                        🎁 При заказе от 3 500 000 IDR — закупка бесплатно и доставка −50%
+                                        🎁 При заказе от 3 500 000 IDR — закупка продуктов бесплатно (0 IDR)
                                     </div>
                                 </div>
 
@@ -525,7 +517,7 @@
                                         <span id="sum-discount-total" class="text-sm font-extrabold text-emerald-800">−0 IDR</span>
                                     </div>
                                     <div id="sum-discount-detail" class="text-[11px] text-emerald-900/90">
-                                        Закупка 0 IDR + доставка −50%
+                                        Бесплатная закупка продуктов (−0 IDR)
                                     </div>
                                 </div>
 
@@ -556,8 +548,6 @@
         <!-- ==================== ЭКРАН 3: ЗАКРЫТАЯ ПАНЕЛЬ АДМИНИСТРАТОРА И ПОВАРА ==================== -->
         <div id="view-chef" class="hidden fade-in">
             <div class="max-w-3xl mx-auto space-y-4">
-
-                <!-- ПАНЕЛЬ АДМИНИСТРАТОРА / ПОВАРА -->
                 <section class="bg-[#2b231b] text-[#f9f3e8] rounded-3xl p-4 sm:p-5 border border-[#c39352]/45 shadow-lg">
                     <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3.5 border-b border-white/15">
                         <div>
@@ -568,11 +558,9 @@
                             🔒 Доступ подтверждён
                         </span>
                     </div>
-
                     <p class="text-xs text-[#d2c5b3] leading-relaxed">
                         Все реальные заказы от клиентов приходят в ваш Telegram-чат с ботом <b>@magiya_vkusa_cheff_bot</b> с кнопками
                         <b>«✅ Принят в работу»</b>, <b>«🍳 Заказ готов»</b>, <b>«🛵 Курьер выехал (+ время)»</b> и <b>«🎉 Доставлен»</b>.
-                        Ниже — калькулятор закупки продуктов по текущему выбранному рациону:
                     </p>
                 </section>
 
@@ -717,7 +705,7 @@
                             <span id="pdf-discount-amount" class="text-sm font-extrabold text-emerald-800">−0 IDR</span>
                         </div>
                         <div id="pdf-discount-details" class="text-[11px] text-emerald-900/90 leading-snug">
-                            Закупка продуктов бесплатно (−0 IDR) + скидка 50% на доставку (−0 IDR)
+                            Закупка продуктов бесплатно (−0 IDR)
                         </div>
                     </div>
 
@@ -869,22 +857,11 @@
         /* =========================================================================
            0. КОНТРОЛЬ ДОСТУПА (КЛИЕНТ vs АДМИН / ПОВАР)
            ========================================================================= */
-        // Список Telegram ID, которым доступна панель «Админ / Повар»:
-        // 9274405891 — твой ID; вторым номером сюда же можно вписать ID повара/админа!
-        const ADMIN_TELEGRAM_IDS = [9274405891];
-
+        // Панель «Админ / Повар» и кнопка «Фото» скрыты при обычном открытии меню
+        // и открываются ТОЛЬКО по специальной команде /admin в боте (?role=admin)
         function checkIsAdmin() {
             const urlParams = new URLSearchParams(window.location.search);
-            // 1. Проверка параметра ?role=admin (открывается только по команде /admin в боте для админов)
-            if (urlParams.get('role') === 'admin') return true;
-            // 2. Проверка Telegram WebApp initDataUnsafe.user.id
-            try {
-                const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
-                if (tgUser && ADMIN_TELEGRAM_IDS.includes(Number(tgUser.id))) {
-                    return true;
-                }
-            } catch (e) {}
-            return false;
+            return urlParams.get('role') === 'admin';
         }
 
         const IS_ADMIN = checkIsAdmin();
@@ -892,9 +869,15 @@
         /* =========================================================================
            1. ФОТОГРАФИИ (ОСНОВНОЕ МЕНЮ + КОРЗИНА ВИД СВЕРХУ)
            ========================================================================= */
-        function driveThumbUrl(fileId) { return `https://drive.google.com/thumbnail?id=${fileId}&sz=w800`; }
-        function driveDirectUrl(fileId) { return `https://drive.google.com/uc?export=view&id=${fileId}`; }
-        function fallbackUrl(label) { return `https://placehold.co/640x850/efe6d8/231d17?text=${encodeURIComponent(label)}`; }
+        function driveThumbUrl(fileId) {
+            return `https://drive.google.com/thumbnail?id=${fileId}&sz=w800`;
+        }
+        function driveDirectUrl(fileId) {
+            return `https://drive.google.com/uc?export=view&id=${fileId}`;
+        }
+        function fallbackUrl(label) {
+            return `https://placehold.co/640x850/efe6d8/231d17?text=${encodeURIComponent(label)}`;
+        }
         function handleImgError(imgEl, altUrl, finalUrl) {
             const step = parseInt(imgEl.dataset.fbStep || '0', 10);
             if (step === 0 && altUrl && altUrl !== imgEl.src) {
@@ -911,35 +894,60 @@
         }
 
         const DRIVE_FILE_IDS = [
-            '119ayfKMuTY8w_Vy4XqIk_D7-oS76ucc8', '11aHVcGkpv8-6h5M2a46JEzdlts9eOTiz',
-            '13-fe4IXtWdCSa9FVqWYbFhvKHse5cYl7', '14O1hrgeMlIQsWaZKrrn6OEXKjECL22Cv',
-            '1999e_eDlgSpJl2q4ocYC6jj-xAw4Q-6l', '1PB9vYmV62WJjF3Ra-B1cbgWYn5wUKllO',
-            '1Pjd_a29bIbycJkxUpb_QnZ-4iNTIU3FV', '1RjdYv7WSpCX3Q06Y9hOjeiMHLsBWAoQz',
-            '1T33DkbfjrJSoP0NC0Jnw8j9WkP03J-DN', '1TcsG43KTp4UkE8YwgyUaZ4oMBqUvaAvO',
-            '1UcqmXo7KwQmhHs9h9cXh8sFDIIKDUWjJ', '1Y-1EtEIqGbiY9rwaT3yezuOGrrPHB0ME',
-            '1ZOqNeOD2xGE7MXmW55yB4OVDq7e_IPUc', '1Zf8vJDvJ-o6atwtKDBCFWcWs8GoguJeb',
-            '1aQFpAbIibgKylh5MqxhjbSrBiXJbyq0o', '1bMAB5ZgBSWuZv6UqHxzDZATxH1mbmXy2',
-            '1d1ELTOh3qjpSf5wobuhBFu4eB8xjUHqA', '1ebvgNQmMHX-wt0ANHLKn_dOFIgMo7TEa',
-            '1mUTFtMBLmE6kNAaKdkRr0xDR6Yk8K2tO', '1mwIeR9vcm_OMCEL58OMx_dzYIqnxvpVa',
-            '1nnxVH4WNO6j4VQe0qYDcMUa0oV9o1uAP', '1pkyfJ9MD2mGLHldo2i-Kb7Vg06BQrFN1',
-            '1vQ_JhSqD_UKRYaReIV_jR412j8WcMz2L', '1w0jyvJPMUIFHZls8z8WMLvvgC0OQcXvr',
+            '119ayfKMuTY8w_Vy4XqIk_D7-oS76ucc8',
+            '11aHVcGkpv8-6h5M2a46JEzdlts9eOTiz',
+            '13-fe4IXtWdCSa9FVqWYbFhvKHse5cYl7',
+            '14O1hrgeMlIQsWaZKrrn6OEXKjECL22Cv',
+            '1999e_eDlgSpJl2q4ocYC6jj-xAw4Q-6l',
+            '1PB9vYmV62WJjF3Ra-B1cbgWYn5wUKllO',
+            '1Pjd_a29bIbycJkxUpb_QnZ-4iNTIU3FV',
+            '1RjdYv7WSpCX3Q06Y9hOjeiMHLsBWAoQz',
+            '1T33DkbfjrJSoP0NC0Jnw8j9WkP03J-DN',
+            '1TcsG43KTp4UkE8YwgyUaZ4oMBqUvaAvO',
+            '1UcqmXo7KwQmhHs9h9cXh8sFDIIKDUWjJ',
+            '1Y-1EtEIqGbiY9rwaT3yezuOGrrPHB0ME',
+            '1ZOqNeOD2xGE7MXmW55yB4OVDq7e_IPUc',
+            '1Zf8vJDvJ-o6atwtKDBCFWcWs8GoguJeb',
+            '1aQFpAbIibgKylh5MqxhjbSrBiXJbyq0o',
+            '1bMAB5ZgBSWuZv6UqHxzDZATxH1mbmXy2',
+            '1d1ELTOh3qjpSf5wobuhBFu4eB8xjUHqA',
+            '1ebvgNQmMHX-wt0ANHLKn_dOFIgMo7TEa',
+            '1mUTFtMBLmE6kNAaKdkRr0xDR6Yk8K2tO',
+            '1mwIeR9vcm_OMCEL58OMx_dzYIqnxvpVa',
+            '1nnxVH4WNO6j4VQe0qYDcMUa0oV9o1uAP',
+            '1pkyfJ9MD2mGLHldo2i-Kb7Vg06BQrFN1',
+            '1vQ_JhSqD_UKRYaReIV_jR412j8WcMz2L',
+            '1w0jyvJPMUIFHZls8z8WMLvvgC0OQcXvr',
             '1xtQwJgkLRCYa4YJY_-H8_TlABEvKKmnO'
         ];
 
         const CART_TOP_DOWN_IDS = [
-            '16AoEqyLuDgOExSpny_zp-vylt_BvYxxG', '17AeknKVHnHoExbcgCz9Y7u9dP7JT8QBx',
-            '19IjUyKU3RC7FZGeMjbIUFJjha86ESbqv', '1BPwrAe40AV6raVdV0dZbUO7LCCbLQ1Bb',
-            '1DTB4ozrzKyFqOv_LdS_0qFWo-Iwn731d', '1FGWE1WtxSoVR82oxnfcJLHuAyrw2a5ev',
-            '1LXp5i5ybs2kcsJv0YHX9zhi8Zvp_WdCQ', '1QestfFKod2OmzRel_XtbWVaHtBE9zGc4',
-            '1TIiNUns1t8n4u7Utv1WXGESWCG3gmACl', '1Wdv6hg0GAoiHHV69AMqVgO7aKMpI09Zc',
-            '1cQpJtDKyQeHaLw8LiHW9OTGL-pcqGHrU', '1cS_GPhAbLNLGhwNcfhpujYPrxCXkBtiR',
-            '1cWQU8aS2jQS3wG6WGRPpCr3tKS9YUsAO', '1cn2PnJBtFXCHtBscuk9NDcqgxGPp47U8',
-            '1dID0X7_NO02uA_T8VfTRwN5BIZSI8phk', '1hB2OWRoJbN-pfLXrXQacgRjY32YbuRYr',
-            '1j9AT5U6eUTH8X8jNA5vAXV6mg5uoyxFZ', '1jwDB7JsMUm1AWAqv-aWt-4Y0B1SQPiFk',
-            '1mPFHwZqfYKDVtJCaEARXgpCKisarZ5K2', '1mYdq3q8UQaQwLvSYQa6I59LF-y61ECvh',
-            '1qQUL-giPqeOBMA_hK71Wti8xFq4Pe47l', '1t-BGnRhpmvuQdKSn32mkFNb4A2nPjygm',
-            '1t2plWoyIRWx-zOLcEGi3e4NQ9AEVl4ex', '1u6Hbx3lu3FNuQ3o_sqrXRJDdUXfKEeae',
-            '1urQ-PrcMIGO1o8zrIFsXRqY_4vu9Cka4', '1wds7MvFccRV3eFYARhABLrQ6tD23WKVT'
+            '16AoEqyLuDgOExSpny_zp-vylt_BvYxxG',
+            '17AeknKVHnHoExbcgCz9Y7u9dP7JT8QBx',
+            '19IjUyKU3RC7FZGeMjbIUFJjha86ESbqv',
+            '1BPwrAe40AV6raVdV0dZbUO7LCCbLQ1Bb',
+            '1DTB4ozrzKyFqOv_LdS_0qFWo-Iwn731d',
+            '1FGWE1WtxSoVR82oxnfcJLHuAyrw2a5ev',
+            '1LXp5i5ybs2kcsJv0YHX9zhi8Zvp_WdCQ',
+            '1QestfFKod2OmzRel_XtbWVaHtBE9zGc4',
+            '1TIiNUns1t8n4u7Utv1WXGESWCG3gmACl',
+            '1Wdv6hg0GAoiHHV69AMqVgO7aKMpI09Zc',
+            '1cQpJtDKyQeHaLw8LiHW9OTGL-pcqGHrU',
+            '1cS_GPhAbLNLGhwNcfhpujYPrxCXkBtiR',
+            '1cWQU8aS2jQS3wG6WGRPpCr3tKS9YUsAO',
+            '1cn2PnJBtFXCHtBscuk9NDcqgxGPp47U8',
+            '1dID0X7_NO02uA_T8VfTRwN5BIZSI8phk',
+            '1hB2OWRoJbN-pfLXrXQacgRjY32YbuRYr',
+            '1j9AT5U6eUTH8X8jNA5vAXV6mg5uoyxFZ',
+            '1jwDB7JsMUm1AWAqv-aWt-4Y0B1SQPiFk',
+            '1mPFHwZqfYKDVtJCaEARXgpCKisarZ5K2',
+            '1mYdq3q8UQaQwLvSYQa6I59LF-y61ECvh',
+            '1qQUL-giPqeOBMA_hK71Wti8xFq4Pe47l',
+            '1t-BGnRhpmvuQdKSn32mkFNb4A2nPjygm',
+            '1t2plWoyIRWx-zOLcEGi3e4NQ9AEVl4ex',
+            '1u6Hbx3lu3FNuQ3o_sqrXRJDdUXfKEeae',
+            '1urQ-PrcMIGO1o8zrIFsXRqY_4vu9Cka4',
+            '1wds7MvFccRV3eFYARhABLrQ6tD23WKVT'
         ];
 
         const DEFAULT_DRIVE_PHOTOS = {
@@ -974,14 +982,22 @@
         let DRIVE_PHOTOS = JSON.parse(JSON.stringify(DEFAULT_DRIVE_PHOTOS));
         try {
             const savedPhotos = localStorage.getItem('tatyana_drive_photos_v4');
-            if (savedPhotos) DRIVE_PHOTOS = { ...DRIVE_PHOTOS, ...JSON.parse(savedPhotos) };
+            if (savedPhotos) {
+                DRIVE_PHOTOS = { ...DRIVE_PHOTOS, ...JSON.parse(savedPhotos) };
+            }
         } catch (e) {}
 
         function getDishImageUrls(dish, slot = 'menu') {
             const entry = DRIVE_PHOTOS[dish.id] || {};
             const fileId = entry[slot] || entry.menu || '';
             const fb = fallbackUrl(dish.name);
-            if (fileId) return { primary: driveThumbUrl(fileId), alt: driveDirectUrl(fileId), fallback: fb };
+            if (fileId) {
+                return {
+                    primary: driveThumbUrl(fileId),
+                    alt: driveDirectUrl(fileId),
+                    fallback: fb
+                };
+            }
             return { primary: fb, alt: fb, fallback: fb };
         }
 
@@ -996,41 +1012,41 @@
            2. БАЗА ИНГРЕДИЕНТОВ ПО ЦЕНАМ PEPITO MARKET (БАЛИ, IDR)
            ========================================================================= */
         const INGREDIENTS = {
-            beef:        { name: 'Говядина (мякоть)',         dept: '🥩 Мясо и птица',       unit: 'г',  pepito: 295 },
-            chicken:     { name: 'Куриное филе грудки',       dept: '🥩 Мясо и птица',       unit: 'г',  pepito: 145 },
-            minced_meat: { name: 'Фарш домашний (говяд./кур.)', dept: '🥩 Мясо и птица',     unit: 'г',  pepito: 220 },
-            salmon:      { name: 'Красная рыба (филе лосося)', dept: '🐟 Рыба и морепродукты', unit: 'г',  pepito: 495 },
-            white_fish:  { name: 'Филе белой рыбы (махи/баррамунди)', dept: '🐟 Рыба и морепродукты', unit: 'г', pepito: 245 },
-            prawns:      { name: 'Тигровые креветки очищ.',   dept: '🐟 Рыба и морепродукты', unit: 'г',  pepito: 335 },
-            tuna:        { name: 'Тунец филе / в собств. соку', dept: '🐟 Рыба и морепродукты', unit: 'г', pepito: 235 },
-            beet:        { name: 'Свёкла свежая',             dept: '🥬 Овощи и зелень',     unit: 'г',  pepito: 65  },
-            cabbage:     { name: 'Капуста белокочанная',      dept: '🥬 Овощи и зелень',     unit: 'г',  pepito: 36  },
-            cauliflower: { name: 'Цветная капуста',           dept: '🥬 Овощи и зелень',     unit: 'г',  pepito: 78  },
-            potato:      { name: 'Картофель',                 dept: '🥬 Овощи и зелень',     unit: 'г',  pepito: 42  },
-            sweetpot:    { name: 'Батат сладкий балийский',   dept: '🥬 Овощи и зелень',     unit: 'г',  pepito: 48  },
-            carrot:      { name: 'Морковь',                   dept: '🥬 Овощи и зелень',     unit: 'г',  pepito: 42  },
-            onion:       { name: 'Лук репчатый / зелёный',    dept: '🥬 Овощи и зелень',     unit: 'г',  pepito: 55  },
-            pumpkin:     { name: 'Тыква свежая',              dept: '🥬 Овощи и зелень',     unit: 'г',  pepito: 42  },
-            broccoli:    { name: 'Брокколи свежая',           dept: '🥬 Овощи и зелень',     unit: 'г',  pepito: 95  },
-            spinach:     { name: 'Шпинат и свежий базилик',   dept: '🥬 Овощи и зелень',     unit: 'г',  pepito: 110 },
-            mushrooms:   { name: 'Грибы шампиньоны/вешенки',  dept: '🥬 Овощи и зелень',     unit: 'г',  pepito: 105 },
-            bell_pepper: { name: 'Перец болгарский',          dept: '🥬 Овощи и зелень',     unit: 'г',  pepito: 110 },
-            eggplant:    { name: 'Баклажаны свежие',          dept: '🥬 Овощи и зелень',     unit: 'г',  pepito: 54  },
-            tomato:      { name: 'Томаты / черри',            dept: '🥬 Овощи и зелень',     unit: 'г',  pepito: 68  },
-            cucumber:    { name: 'Огурцы свежие / солёные',   dept: '🥬 Овощи и зелень',     unit: 'г',  pepito: 65  },
-            salad_mix:   { name: 'Листья салата и руккола',   dept: '🥬 Овощи и зелень',     unit: 'г',  pepito: 125 },
-            greens:      { name: 'Укроп, петрушка, кинза',    dept: '🥬 Овощи и зелень',     unit: 'г',  pepito: 135 },
-            berries:     { name: 'Ягоды свежие (малина/голуб.)', dept: '🥭 Фрукты и ягоды',  unit: 'г',  pepito: 265 },
-            cottage:     { name: 'Творог фермерский',         dept: '🥛 Молочка и яйца',     unit: 'г',  pepito: 255 },
-            sour_cream:  { name: 'Сметана / греческий йогурт', dept: '🥛 Молочка и яйца',    unit: 'г',  pepito: 165 },
-            cheese:      { name: 'Сыр твёрдый / моцарелла',   dept: '🥛 Молочка и яйца',     unit: 'г',  pepito: 285 },
-            milk_cream:  { name: 'Молоко / сливки',           dept: '🥛 Молочка и яйца',     unit: 'мл', pepito: 65  },
-            eggs:        { name: 'Яйца куриные',              dept: '🥛 Молочка и яйца',     unit: 'шт', pepito: 4400 },
-            buckwheat:   { name: 'Гречка ядрица',             dept: '🌾 Крупы и бакалея',    unit: 'г',  pepito: 82  },
-            rice:        { name: 'Рис басмати / жасмин',      dept: '🌾 Крупы и бакалея',    unit: 'г',  pepito: 52  },
-            beans:       { name: 'Фасоль красная / горошек',  dept: '🌾 Крупы и бакалея',    unit: 'г',  pepito: 68  },
-            flour:       { name: 'Мука пшеничная / рисовая',  dept: '🌾 Крупы и бакалея',    unit: 'г',  pepito: 50  },
-            tom_yum_kit: { name: 'Набор Том Ям (паста, лемонграсс, кокос. молоко)', dept: '🌾 Крупы и бакалея', unit: 'г', pepito: 155 }
+            beef:        { name: 'Говядина (мякоть)',         dept: '🥩 Мясо и птица',       unit: 'г',  bintang: 225, pepito: 295 },
+            chicken:     { name: 'Куриное филе грудки',       dept: '🥩 Мясо и птица',       unit: 'г',  bintang: 105, pepito: 145 },
+            minced_meat: { name: 'Фарш домашний (говяд./кур.)', dept: '🥩 Мясо и птица',     unit: 'г',  bintang: 165, pepito: 220 },
+            salmon:      { name: 'Красная рыба (филе лосося)', dept: '🐟 Рыба и морепродукты', unit: 'г',  bintang: 395, pepito: 495 },
+            white_fish:  { name: 'Филе белой рыбы (махи/баррамунди)', dept: '🐟 Рыба и морепродукты', unit: 'г', bintang: 185, pepito: 245 },
+            prawns:      { name: 'Тигровые креветки очищ.',   dept: '🐟 Рыба и морепродукты', unit: 'г',  bintang: 255, pepito: 335 },
+            tuna:        { name: 'Тунец филе / в собств. соку', dept: '🐟 Рыба и морепродукты', unit: 'г', bintang: 175, pepito: 235 },
+            beet:        { name: 'Свёкла свежая',             dept: '🥬 Овощи и зелень',     unit: 'г',  bintang: 45,  pepito: 65  },
+            cabbage:     { name: 'Капуста белокочанная',      dept: '🥬 Овощи и зелень',     unit: 'г',  bintang: 24,  pepito: 36  },
+            cauliflower: { name: 'Цветная капуста',           dept: '🥬 Овощи и зелень',     unit: 'г',  bintang: 55,  pepito: 78  },
+            potato:      { name: 'Картофель',                 dept: '🥬 Овощи и зелень',     unit: 'г',  bintang: 28,  pepito: 42  },
+            sweetpot:    { name: 'Батат сладкий балийский',   dept: '🥬 Овощи и зелень',     unit: 'г',  bintang: 32,  pepito: 48  },
+            carrot:      { name: 'Морковь',                   dept: '🥬 Овощи и зелень',     unit: 'г',  bintang: 28,  pepito: 42  },
+            onion:       { name: 'Лук репчатый / зелёный',    dept: '🥬 Овощи и зелень',     unit: 'г',  bintang: 38,  pepito: 55  },
+            pumpkin:     { name: 'Тыква свежая',              dept: '🥬 Овощи и зелень',     unit: 'г',  bintang: 28,  pepito: 42  },
+            broccoli:    { name: 'Брокколи свежая',           dept: '🥬 Овощи и зелень',     unit: 'г',  bintang: 68,  pepito: 95  },
+            spinach:     { name: 'Шпинат и свежий базилик',   dept: '🥬 Овощи и зелень',     unit: 'г',  bintang: 75,  pepito: 110 },
+            mushrooms:   { name: 'Грибы шампиньоны/вешенки',  dept: '🥬 Овощи и зелень',     unit: 'г',  bintang: 75,  pepito: 105 },
+            bell_pepper: { name: 'Перец болгарский',          dept: '🥬 Овощи и зелень',     unit: 'г',  bintang: 78,  pepito: 110 },
+            eggplant:    { name: 'Баклажаны свежие',          dept: '🥬 Овощи и зелень',     unit: 'г',  bintang: 36,  pepito: 54  },
+            tomato:      { name: 'Томаты / черри',            dept: '🥬 Овощи и зелень',     unit: 'г',  bintang: 45,  pepito: 68  },
+            cucumber:    { name: 'Огурцы свежие / солёные',   dept: '🥬 Овощи и зелень',     unit: 'г',  bintang: 42,  pepito: 65  },
+            salad_mix:   { name: 'Листья салата и руккола',   dept: '🥬 Овощи и зелень',     unit: 'г',  bintang: 85,  pepito: 125 },
+            greens:      { name: 'Укроп, петрушка, кинза',    dept: '🥬 Овощи и зелень',     unit: 'г',  bintang: 95,  pepito: 135 },
+            berries:     { name: 'Ягоды свежие (малина/голуб.)', dept: '🥭 Фрукты и ягоды',  unit: 'г',  bintang: 195, pepito: 265 },
+            cottage:     { name: 'Творог фермерский',         dept: '🥛 Молочка и яйца',     unit: 'г',  bintang: 195, pepito: 255 },
+            sour_cream:  { name: 'Сметана / греческий йогурт', dept: '🥛 Молочка и яйца',    unit: 'г',  bintang: 125, pepito: 165 },
+            cheese:      { name: 'Сыр твёрдый / моцарелла',   dept: '🥛 Молочка и яйца',     unit: 'г',  bintang: 210, pepito: 285 },
+            milk_cream:  { name: 'Молоко / сливки',           dept: '🥛 Молочка и яйца',     unit: 'мл', bintang: 45,  pepito: 65  },
+            eggs:        { name: 'Яйца куриные',              dept: '🥛 Молочка и яйца',     unit: 'шт', bintang: 3200, pepito: 4400 },
+            buckwheat:   { name: 'Гречка ядрица',             dept: '🌾 Крупы и бакалея',    unit: 'г',  bintang: 58,  pepito: 82  },
+            rice:        { name: 'Рис басмати / жасмин',      dept: '🌾 Крупы и бакалея',    unit: 'г',  bintang: 36,  pepito: 52  },
+            beans:       { name: 'Фасоль красная / горошек',  dept: '🌾 Крупы и бакалея',    unit: 'г',  bintang: 48,  pepito: 68  },
+            flour:       { name: 'Мука пшеничная / рисовая',  dept: '🌾 Крупы и бакалея',    unit: 'г',  bintang: 34,  pepito: 50  },
+            tom_yum_kit: { name: 'Набор Том Ям (паста, лемонграсс, кокос. молоко)', dept: '🌾 Крупы и бакалея', unit: 'г', bintang: 110, pepito: 155 }
         };
 
         const CONTAINERS = {
@@ -1048,8 +1064,10 @@
             bukit:  { label: 'Улувату / Букит',  delivery: 250000 }
         };
 
+        const PROMO_THRESHOLD = 3500000;
+
         /* =========================================================================
-           3. КАТАЛОГ ИЗ 26 АВТОРСКИХ БЛЮД
+           3. ПОЛНЫЙ КАТАЛОГ ИЗ 26 АВТОРСКИХ БЛЮД С ЧЕСТНЫМИ РЕЦЕПТУРАМИ (ТТК)
            ========================================================================= */
         const DISHES = [
             {
@@ -1377,10 +1395,14 @@
         };
 
         /* =========================================================================
-           5. МАТЕМАТИКА РАСЧЁТА ЦЕН (PEPITO MARKET БАЛИ)
+           5. МАТЕМАТИКА РАСЧЁТА ЦЕН И АКЦИИ (ОТ 3 500 000 IDR — ЗАКУПКА БЕСПЛАТНО)
            ========================================================================= */
-        function formatIDR(num) { return Math.round(num).toLocaleString('ru-RU') + ' IDR'; }
-        function formatShortIDR(num) { return Math.round(num / 1000) + 'к'; }
+        function formatIDR(num) {
+            return Math.round(num).toLocaleString('ru-RU') + ' IDR';
+        }
+        function formatShortIDR(num) {
+            return Math.round(num / 1000) + 'к';
+        }
 
         function getDishRecipeWithVariant(dish, variantId) {
             const list = dish.recipe.map(item => ({ ...item }));
@@ -1407,7 +1429,13 @@
                 const unitPrice = ing[storeKey];
                 const cost = item.qty * unitPrice;
                 groceries += cost;
-                breakdown.push({ name: ing.name, qty: item.qty, unit: ing.unit, unitPrice, cost });
+                breakdown.push({
+                    name: ing.name,
+                    qty: item.qty,
+                    unit: ing.unit,
+                    unitPrice,
+                    cost
+                });
             });
 
             const effectivePantryPct = state.dietMode ? Math.max(0.02, dish.pantryPct * 0.5) : dish.pantryPct;
@@ -1419,15 +1447,28 @@
                 if (v && v.kcalDiff) kcal += v.kcalDiff;
             }
 
-            return { groceries, pantryCost, totalFoodPerServing: groceries + pantryCost, kcal, breakdown };
+            return {
+                groceries,
+                pantryCost,
+                totalFoodPerServing: groceries + pantryCost,
+                kcal,
+                breakdown
+            };
         }
 
         function calculateOrder() {
             const effectiveDays = state.days > 0 ? state.days : 3;
             const effectivePersons = state.persons > 0 ? state.persons : 2;
 
-            let totalGroceries = 0, totalPantry = 0, totalEffort = 0, totalServings = 0;
-            let totalKcalAll = 0, totalPAll = 0, totalFAll = 0, totalCAll = 0;
+            let totalGroceries = 0;
+            let totalPantry = 0;
+            let totalEffort = 0;
+            let totalServings = 0;
+            let totalKcalAll = 0;
+            let totalPAll = 0;
+            let totalFAll = 0;
+            let totalCAll = 0;
+
             const containerCounts = { box750: 0, box500: 0, box400: 0, foil750: 0, sauce50: 0 };
             const ingredientTotals = {};
             const itemsDetail = [];
@@ -1442,6 +1483,7 @@
                 totalServings += servings;
 
                 const statsCurrent = getDishUnitStats(dish, 'pepito', cfg.variantId);
+
                 totalGroceries += statsCurrent.groceries * servings;
                 totalPantry    += statsCurrent.pantryCost * servings;
 
@@ -1460,17 +1502,24 @@
 
                 dish.containers.forEach(c => {
                     let type = c.type;
-                    if (cfg.ovenReady && dish.canOven && (type === 'box750' || type === 'box500')) type = 'foil750';
+                    if (cfg.ovenReady && dish.canOven && (type === 'box750' || type === 'box500')) {
+                        type = 'foil750';
+                    }
                     containerCounts[type] = (containerCounts[type] || 0) + c.qty * servings;
                 });
 
                 itemsDetail.push({
-                    dish, cfg, dishDays, servings, unitStats: statsCurrent,
+                    dish,
+                    cfg,
+                    dishDays,
+                    servings,
+                    unitStats: statsCurrent,
                     lineGroceries: statsCurrent.groceries * servings
                 });
             });
 
-            let containersCost = 0, containersTotalCount = 0;
+            let containersCost = 0;
+            let containersTotalCount = 0;
             Object.entries(containerCounts).forEach(([type, cnt]) => {
                 containersTotalCount += cnt;
                 containersCost += cnt * CONTAINERS[type].price;
@@ -1495,25 +1544,22 @@
             let logisticsDetail = 'Убуд / Мас';
             let promoApplied = false;
             let shoppingDiscount = 0;
-            let deliveryDiscount = 0;
             let totalDiscount = 0;
-            const PROMO_THRESHOLD = 3500000;
+            let subtotalBeforePromo = 0;
 
             if (itemsDetail.length > 0) {
                 const shoppingService = totalEffort <= 11.5
                     ? 350000
                     : 350000 + Math.round((totalEffort - 11.5) * 15000 / 10000) * 10000;
                 const fullLogistics = shoppingService + districtObj.delivery;
-                const subtotalBeforePromo = totalGroceries + totalPantry + containersCost + chefFee + fullLogistics;
+                subtotalBeforePromo = totalGroceries + totalPantry + containersCost + chefFee + fullLogistics;
 
                 if (subtotalBeforePromo >= PROMO_THRESHOLD) {
                     promoApplied = true;
-                    const discountedDelivery = Math.round(districtObj.delivery * 0.5);
                     shoppingDiscount = shoppingService;
-                    deliveryDiscount = districtObj.delivery - discountedDelivery;
-                    totalDiscount = shoppingDiscount + deliveryDiscount;
-                    logisticsTotal = discountedDelivery;
-                    logisticsDetail = `🎁 Акция от 3,5 млн: закупка 0 IDR (вместо ${formatShortIDR(shoppingService)}) + доставка −50% (${formatShortIDR(discountedDelivery)})`;
+                    totalDiscount = shoppingDiscount;
+                    logisticsTotal = districtObj.delivery;
+                    logisticsDetail = `🎁 Акция от 3,5 млн: закупка 0 IDR (вместо ${formatShortIDR(shoppingService)}) + доставка (${districtObj.label}) ${formatShortIDR(districtObj.delivery)}`;
                 } else {
                     logisticsTotal = fullLogistics;
                     logisticsDetail = `Закупка ${formatShortIDR(shoppingService)} + доставка (${districtObj.label}) ${formatShortIDR(districtObj.delivery)}`;
@@ -1521,9 +1567,7 @@
             }
 
             const grandTotal = totalGroceries + totalPantry + containersCost + chefFee + logisticsTotal;
-            const promoRemaining = itemsDetail.length > 0 && !promoApplied
-                ? Math.max(0, PROMO_THRESHOLD - grandTotal)
-                : PROMO_THRESHOLD;
+            const promoRemaining = Math.max(0, PROMO_THRESHOLD - subtotalBeforePromo);
 
             const avgDailyKcal = itemsDetail.length > 0 ? Math.round(totalKcalAll / (effectiveDays * effectivePersons)) : 0;
             const avgDailyP    = itemsDetail.length > 0 ? Math.round(totalPAll / (effectiveDays * effectivePersons)) : 0;
@@ -1531,11 +1575,29 @@
             const avgDailyC    = itemsDetail.length > 0 ? Math.round(totalCAll / (effectiveDays * effectivePersons)) : 0;
 
             return {
-                effectiveDays, effectivePersons, itemsDetail, totalServings,
-                totalGroceries, totalPantry, containerCounts, containersTotalCount,
-                containersCost, chefFee, chefFormulaNote, logisticsTotal, logisticsDetail,
-                promoApplied, promoRemaining, shoppingDiscount, deliveryDiscount, totalDiscount,
-                grandTotal, ingredientTotals, avgDailyKcal, avgDailyP, avgDailyF, avgDailyC
+                effectiveDays,
+                effectivePersons,
+                itemsDetail,
+                totalServings,
+                totalGroceries,
+                totalPantry,
+                containerCounts,
+                containersTotalCount,
+                containersCost,
+                chefFee,
+                chefFormulaNote,
+                logisticsTotal,
+                logisticsDetail,
+                promoApplied,
+                shoppingDiscount,
+                totalDiscount,
+                promoRemaining,
+                grandTotal,
+                ingredientTotals,
+                avgDailyKcal,
+                avgDailyP,
+                avgDailyF,
+                avgDailyC
             };
         }
 
@@ -1550,8 +1612,10 @@
                     return `<button type="button" onclick="setDays(${d})" class="flex-1 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${active ? 'bg-[#2b231b] text-[#f9f3e8] shadow-xs' : 'bg-[#fffdf9] text-[#5c5043] border border-[#b08346]/25 hover:border-[#9e6f34]'}">${d} дн</button>`;
                 }).join('');
             }
+
             const daysHint = document.getElementById('days-hint');
             if (daysHint) daysHint.textContent = `${state.days} дн.`;
+
             const personsDisp = document.getElementById('persons-display');
             const personsLbl  = document.getElementById('persons-label');
             if (personsDisp) personsDisp.textContent = state.persons;
@@ -1597,6 +1661,7 @@
                             <div class="flex items-center gap-1">
                                 ${dish.tags.includes('freeze') ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-700/10 text-sky-800 font-semibold" title="Подходит для заморозки">❄️</span>' : ''}
                                 ${dish.canOven ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-700/10 text-amber-800 font-semibold" title="Можно в форме под духовку">🔥</span>' : ''}
+                                <span class="text-[10px] px-1.5 py-0.5 rounded bg-[#f1e7d7] text-[#726658] font-medium">+${Math.round(dish.pantryPct * 100)}% бакал.</span>
                             </div>
                         </div>
 
@@ -1608,7 +1673,7 @@
                             <span class="px-1.5 py-0.5 rounded bg-amber-700/10 text-amber-900">Ж ${dish.f}г</span>
                             <span class="px-1.5 py-0.5 rounded bg-emerald-700/10 text-emerald-900">У ${dish.c}г</span>
                             <button type="button" onclick="openRecipeModal('${dish.id}')" class="px-2 py-0.5 rounded bg-[#f1e7d7] hover:bg-[#e5d6be] text-[#7d521d] border border-[#b08346]/30 transition cursor-pointer">
-                                🧾 Состав
+                                🧾 Состав и закупка
                             </button>
                         </div>
 
@@ -1622,7 +1687,7 @@
 
                 <div class="pt-2.5 border-t border-[#b08346]/18 flex flex-wrap items-center justify-between gap-2">
                     <div>
-                        <div class="text-[10px] text-[#726658]">Продукты (1 порция)</div>
+                        <div class="text-[10px] text-[#726658]">Себестоимость продуктов (1 порц.)</div>
                         <div class="flex items-baseline gap-2">
                             <span class="font-luxury text-xl font-bold text-[#231d17]">${formatIDR(stats.groceries)}</span>
                             ${inCart ? `<span class="text-[11px] font-bold text-[#8d5f25]">• ${totalDishServings} порц. = ${formatIDR(totalDishPrice)}</span>` : ''}
@@ -1674,8 +1739,10 @@
 
         function renderMealPrepVisualGrid(calc) {
             const container = document.getElementById('meal-prep-visual-grid');
-            if (!container || calc.itemsDetail.length === 0) {
-                if (container) container.innerHTML = '';
+            if (!container) return;
+
+            if (calc.itemsDetail.length === 0) {
+                container.innerHTML = '';
                 return;
             }
 
@@ -1706,7 +1773,7 @@
                 const badgeText = it.cfg.storage === 'frozen' ? '❄️ Морозилка' : (isOven ? '🔥 В духовку' : '⚡ СВЧ / Аэрогриль');
 
                 return `
-                <div class="${outerClass}">
+                <div class="${outerClass}" title="${it.dish.name} — ${it.servings} порц.">
                     <div class="${innerClass} aspect-square">
                         <img src="${imgs.primary}" alt="${it.dish.name}" loading="lazy" data-fb-step="0" onerror="handleImgError(this, '${imgs.alt}', '${imgs.fallback}')" class="topdown-plate-crop contrast-105">
                         <div class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-[#231d17]/80 backdrop-blur-xs text-[#f7ecd7] text-[9px] font-bold">
@@ -1789,7 +1856,10 @@
                 </div>`;
             }).join('');
 
+            document.getElementById('cart-store-pill').textContent = 'Pepito Market';
             document.getElementById('sum-groceries').textContent = formatIDR(calc.totalGroceries);
+            document.getElementById('sum-store-diff').textContent = 'Премиум-качество';
+
             const pantryPct = calc.totalGroceries > 0 ? Math.round((calc.totalPantry / calc.totalGroceries) * 100) : 6;
             document.getElementById('sum-pantry-pct').textContent = `(~${pantryPct}%)`;
             document.getElementById('sum-pantry').textContent = formatIDR(calc.totalPantry);
@@ -1813,16 +1883,16 @@
             if (promoBanner) {
                 if (calc.promoApplied) {
                     promoBanner.className = 'mt-1.5 text-[11px] font-bold text-emerald-900 bg-emerald-500/15 px-2.5 py-1.5 rounded-lg border border-emerald-600/30';
-                    promoBanner.textContent = '🎉 Акция активирована! Закупка бесплатно + доставка −50%.';
+                    promoBanner.textContent = '🎉 Акция активирована! Закупка продуктов бесплатно (0 IDR).';
                     if (discountCard) {
                         discountCard.classList.remove('hidden');
                         document.getElementById('sum-discount-total').textContent = `−${formatIDR(calc.totalDiscount)}`;
                         document.getElementById('sum-discount-detail').textContent =
-                            `Бесплатная закупка (−${formatIDR(calc.shoppingDiscount)}) + скидка 50% на доставку (−${formatIDR(calc.deliveryDiscount)})`;
+                            `Бесплатная закупка продуктов (−${formatIDR(calc.shoppingDiscount)})`;
                     }
                 } else {
                     promoBanner.className = 'mt-1.5 text-[11px] font-semibold text-[#8d5f25] bg-[#fffdf9] px-2.5 py-1.5 rounded-lg border border-[#b08346]/25';
-                    promoBanner.textContent = `🎁 До бесплатной закупки и доставки −50% осталось добавить на ${formatIDR(calc.promoRemaining)}`;
+                    promoBanner.textContent = `🎁 До бесплатной закупки продуктов осталось добавить на ${formatIDR(calc.promoRemaining)}`;
                     if (discountCard) discountCard.classList.add('hidden');
                 }
             }
@@ -1836,7 +1906,7 @@
         }
 
         function renderChefView(calc) {
-            if (!IS_ADMIN) return;
+            document.getElementById('chef-store-badge').textContent = 'Pepito Market';
             document.getElementById('chef-format').textContent = `${calc.effectiveDays} дн • ${calc.effectivePersons} перс (${calc.totalServings} порц.)`;
             const dateVal = document.getElementById('delivery-date')?.value || 'Ближайший день';
             const slotVal = document.getElementById('delivery-slot')?.value || '';
@@ -1949,7 +2019,9 @@
             } else {
                 barSummary.textContent = `${calc.effectiveDays} дн • ${calc.effectivePersons} перс (${calc.totalServings} порц.)`;
                 barTotal.textContent   = formatIDR(calc.grandTotal);
-                barHint.textContent    = `(вкл. продукты ${formatShortIDR(calc.totalGroceries)} + работа повара ${formatShortIDR(calc.chefFee)})`;
+                barHint.textContent    = calc.promoApplied
+                    ? `(🎁 закупка бесплатно −${formatShortIDR(calc.totalDiscount)})`
+                    : `(вкл. продукты ${formatShortIDR(calc.totalGroceries)} + работа повара ${formatShortIDR(calc.chefFee)})`;
             }
         }
 
@@ -1979,15 +2051,26 @@
 
         function setDays(d) {
             state.days = d;
-            Object.values(state.cart).forEach(cfg => { if (cfg && cfg.days > d) cfg.days = d; });
+            Object.values(state.cart).forEach(cfg => {
+                if (cfg && cfg.days > d) cfg.days = d;
+            });
             updateAll();
         }
+
         function changePersons(delta) {
             state.persons = Math.max(1, Math.min(10, state.persons + delta));
             updateAll();
         }
-        function setDistrict(distKey) { state.district = distKey; updateAll(); }
-        function toggleDietMode(checked) { state.dietMode = checked; updateAll(); }
+
+        function setDistrict(distKey) {
+            state.district = distKey;
+            updateAll();
+        }
+
+        function toggleDietMode(checked) {
+            state.dietMode = checked;
+            updateAll();
+        }
 
         function toggleDishInCart(dishId) {
             const dish = DISHES.find(d => d.id === dishId);
@@ -2007,8 +2090,11 @@
             const cfg = state.cart[dishId];
             if (!cfg) return;
             const next = cfg.days + delta;
-            if (next <= 0) delete state.cart[dishId];
-            else cfg.days = Math.min(state.days, next);
+            if (next <= 0) {
+                delete state.cart[dishId];
+            } else {
+                cfg.days = Math.min(state.days, next);
+            }
             updateAll();
         }
 
@@ -2086,7 +2172,7 @@
         function copyChefOrderText() {
             const calc = calculateOrder();
             const lines = [
-                `🔥 МАГИЯ ВКУСА — ЗАКАЗ (Pepito Market)`,
+                `🔥 МАГИЯ ВКУСА — ЗАКУПКА (Pepito Market)`,
                 `Формат: ${calc.effectiveDays} дн • ${calc.effectivePersons} перс (${calc.totalServings} порц.)`,
                 '',
                 '🍳 БЛЮДА:'
@@ -2100,9 +2186,6 @@
                 if (!ing) return;
                 lines.push(`• ${ing.name}: ${Math.round(qty)} ${ing.unit} (~${formatIDR(qty * ing.pepito)})`);
             });
-            if (calc.promoApplied) {
-                lines.push('', `🎁 СКИДКА ПО АКЦИИ: −${formatIDR(calc.totalDiscount)} (закупка 0 IDR + доставка −50%)`);
-            }
             lines.push('', `💰 ИТОГО: ${formatIDR(calc.grandTotal)}`);
 
             const ta = document.createElement('textarea');
@@ -2111,8 +2194,13 @@
             ta.select();
             document.execCommand('copy');
             document.body.removeChild(ta);
-            showToast('Список закупки скопирован в буфер обмена 📋');
+            showToast('Список закупки скопирован 📋');
         }
+
+        /* =========================================================================
+           8. ПРЕДПРОСМОТР ЧЕКА И ГАРАНТИРОВАННАЯ ОТПРАВКА ЗАКАЗА В БОТА
+           ========================================================================= */
+        let pendingOrderPayload = null;
 
         function openOrderPreviewModal() {
             const calc = calculateOrder();
@@ -2170,7 +2258,7 @@
                 pdfDiscountBox.classList.remove('hidden');
                 document.getElementById('pdf-discount-amount').textContent = `−${formatIDR(calc.totalDiscount)}`;
                 document.getElementById('pdf-discount-details').textContent =
-                    `Закупка продуктов бесплатно (−${formatIDR(calc.shoppingDiscount)}) + скидка 50% на доставку (−${formatIDR(calc.deliveryDiscount)})`;
+                    `Закупка продуктов бесплатно (−${formatIDR(calc.shoppingDiscount)})`;
             } else if (pdfDiscountBox) {
                 pdfDiscountBox.classList.add('hidden');
             }
@@ -2179,27 +2267,10 @@
                 `Продукты ${formatShortIDR(calc.totalGroceries)} + бакалея ${formatShortIDR(calc.totalPantry)} + тара ${formatShortIDR(calc.containersCost)} + работа и доставка ${formatShortIDR(calc.chefFee + calc.logisticsTotal)}`;
             document.getElementById('pdf-grand-total').textContent = formatIDR(calc.grandTotal);
 
-            document.getElementById('order-success-modal').classList.remove('hidden');
-        }
-
-        function confirmAndSendOrder() {
-            const calc = calculateOrder();
-            if (calc.itemsDetail.length === 0) return;
-
-            const dateVal = document.getElementById('delivery-date')?.value || 'Ближайший день';
-            const slotVal = document.getElementById('delivery-slot')?.value || '';
-            let sumKcal = 0, sumP = 0, sumF = 0, sumC = 0;
-            calc.itemsDetail.forEach(it => {
-                sumKcal += it.unitStats.kcal * it.servings;
-                sumP += it.dish.p * it.servings;
-                sumF += it.dish.f * it.servings;
-                sumC += it.dish.c * it.servings;
-            });
-
-            const orderObj = {
+            pendingOrderPayload = {
                 days: calc.effectiveDays,
                 persons: calc.effectivePersons,
-                district: DISTRICTS[state.district].label,
+                district: distLabel,
                 delivery_date: dateVal,
                 delivery_slot: slotVal,
                 comment: (document.getElementById('client-comment')?.value || '').trim(),
@@ -2210,7 +2281,6 @@
                 total_c: sumC,
                 discount_total: Math.round(calc.totalDiscount),
                 shopping_discount: Math.round(calc.shoppingDiscount),
-                delivery_discount: Math.round(calc.deliveryDiscount),
                 grand_total: Math.round(calc.grandTotal),
                 dishes: calc.itemsDetail.map(it => ({
                     name: it.dish.name,
@@ -2220,34 +2290,42 @@
                 }))
             };
 
-            // 1. Основной канал Telegram WebApp.sendData (работает при открытии через кнопку клавиатуры /start)
-            if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData) {
+            document.getElementById('order-success-modal').classList.remove('hidden');
+        }
+
+        function confirmAndSendOrder() {
+            if (!pendingOrderPayload) return;
+            const jsonStr = JSON.stringify(pendingOrderPayload);
+
+            // Если открыто внутри Telegram WebApp через кнопку клавиатуры — sendData отправит заказ в бота и закроет Mini App
+            if (window.Telegram && window.Telegram.WebApp && typeof window.Telegram.WebApp.sendData === 'function') {
                 try {
-                    window.Telegram.WebApp.sendData(JSON.stringify(orderObj));
+                    window.Telegram.WebApp.sendData(jsonStr);
                     return;
-                } catch (e) {}
+                } catch (e) {
+                    console.warn('WebApp.sendData error:', e);
+                }
             }
 
-            // 2. Резервный канал: если приложение открыли по прямой ссылке или через боковую кнопку Menu,
-            // формируем компактный текст заказа и открываем чат с ботом @magiya_vkusa_cheff_bot
+            // Резервный вариант (если открыто в обычном браузере вне Telegram)
+            const orderObj = pendingOrderPayload;
             const lines = [
                 `🔥 НОВЫЙ ЗАКАЗ «МАГИЯ ВКУСА»`,
                 `Формат: ${orderObj.days} дн • ${orderObj.persons} перс (${orderObj.total_servings} порц.)`,
                 `Доставка: ${orderObj.delivery_date}, ${orderObj.delivery_slot} (${orderObj.district})`,
                 ...orderObj.dishes.map(d => `• ${d.name} — ${d.servings} порц. (${d.storage})`),
-                orderObj.discount_total > 0 ? `🎁 Скидка по акции: −${formatIDR(orderObj.discount_total)}` : '',
+                orderObj.discount_total > 0 ? `🎁 Скидка по акции (бесплатная закупка): −${formatIDR(orderObj.discount_total)}` : '',
                 `💰 Итого: ${formatIDR(orderObj.grand_total)}`
             ].filter(Boolean).join('\n');
 
-            const shareUrl = `https://t.me/magiya_vkusa_cheff_bot?text=${encodeURIComponent(lines)}`;
-            if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openTelegramLink) {
-                window.Telegram.WebApp.openTelegramLink(shareUrl);
-                window.Telegram.WebApp.close();
-            } else {
-                window.open(shareUrl, '_blank');
-                closeSuccessModal();
-                showToast('Заказ сформирован для отправки в Telegram ✅');
-            }
+            const ta = document.createElement('textarea');
+            ta.value = lines;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+
+            showToast('Заказ сформирован! Откройте бота @magiya_vkusa_cheff_bot через /start для прямой отправки ✅');
         }
 
         function closeSuccessModal() {
@@ -2266,7 +2344,12 @@
 
             try {
                 if (document.fonts && document.fonts.ready) await document.fonts.ready;
-                const canvas = await html2canvas(sheet, { scale: 2, backgroundColor: '#fcf8f1', logging: false });
+                const canvas = await html2canvas(sheet, {
+                    scale: 2,
+                    backgroundColor: '#fcf8f1',
+                    logging: false
+                });
+
                 const { jsPDF } = window.jspdf;
                 const pdfW = 210;
                 const margin = 8;
@@ -2305,7 +2388,9 @@
             `).join('');
             document.getElementById('recipe-modal').classList.remove('hidden');
         }
-        function closeRecipeModal() { document.getElementById('recipe-modal').classList.add('hidden'); }
+        function closeRecipeModal() {
+            document.getElementById('recipe-modal').classList.add('hidden');
+        }
 
         function openCalorieModal() { document.getElementById('calorie-modal').classList.remove('hidden'); }
         function closeCalorieModal() { document.getElementById('calorie-modal').classList.add('hidden'); }
@@ -2348,28 +2433,33 @@
 
         function openPhotoMapperModal() {
             if (!IS_ADMIN) return;
-            const grid = document.getElementById('photo-mapper-grid');
-            if (grid) {
-                grid.innerHTML = DISHES.map(d => {
-                    const entry = DRIVE_PHOTOS[d.id] || {};
-                    const cartUrls = getDishImageUrls(d, 'cart');
-                    return `
-                    <div class="bg-[#fcf8f1] rounded-2xl p-3 border border-[#b08346]/30 flex flex-col gap-2">
-                        <div class="flex items-center gap-3">
-                            <div class="w-16 h-16 rounded-xl overflow-hidden border border-[#b08346]/30 shrink-0 bg-[#231d17]">
-                                <img src="${cartUrls.primary}" alt="${d.name}" data-fb-step="0" onerror="handleImgError(this, '${cartUrls.alt}', '${cartUrls.fallback}')" class="topdown-plate-crop">
-                            </div>
-                            <div class="min-w-0">
-                                <div class="text-xs font-bold text-[#231d17] leading-snug">${d.name}</div>
-                            </div>
-                        </div>
-                        <input type="text" value="${entry.cart || ''}" onchange="updateDishDrivePhoto('${d.id}', 'cart', this.value)" placeholder="Ссылка на фото вида сверху..." class="w-full text-[11px] px-2.5 py-1.5 rounded-lg bg-[#fffdf9] border border-[#b08346]/30 text-[#231d17]">
-                    </div>`;
-                }).join('');
-            }
+            renderPhotoMapperGrid();
             document.getElementById('photo-mapper-modal').classList.remove('hidden');
         }
-        function closePhotoMapperModal() { document.getElementById('photo-mapper-modal').classList.add('hidden'); }
+        function closePhotoMapperModal() {
+            document.getElementById('photo-mapper-modal').classList.add('hidden');
+        }
+        function renderPhotoMapperGrid() {
+            const grid = document.getElementById('photo-mapper-grid');
+            if (!grid) return;
+            grid.innerHTML = DISHES.map(d => {
+                const entry = DRIVE_PHOTOS[d.id] || {};
+                const cartUrls = getDishImageUrls(d, 'cart');
+                return `
+                <div class="bg-[#fcf8f1] rounded-2xl p-3 border border-[#b08346]/30 flex flex-col gap-2">
+                    <div class="flex items-center gap-3">
+                        <div class="w-16 h-16 rounded-xl overflow-hidden border border-[#b08346]/30 shrink-0 bg-[#231d17]">
+                            <img src="${cartUrls.primary}" alt="${d.name}" data-fb-step="0" onerror="handleImgError(this, '${cartUrls.alt}', '${cartUrls.fallback}')" class="topdown-plate-crop">
+                        </div>
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold text-[#231d17] leading-snug">${d.name}</div>
+                            <div class="text-[10px] text-[#726658] mt-0.5">ID корзины: <code class="text-[#8d5f25]">${(entry.cart || '').slice(0, 12)}...</code></div>
+                        </div>
+                    </div>
+                    <input type="text" value="${entry.cart || ''}" onchange="updateDishDrivePhoto('${d.id}', 'cart', this.value)" placeholder="Ссылка на фото вида сверху..." class="w-full text-[11px] px-2.5 py-1.5 rounded-lg bg-[#fffdf9] border border-[#b08346]/30 text-[#231d17]">
+                </div>`;
+            }).join('');
+        }
         function updateDishDrivePhoto(dishId, slot, rawInput) {
             const cleanId = extractDriveId(rawInput);
             if (!DRIVE_PHOTOS[dishId]) DRIVE_PHOTOS[dishId] = {};
@@ -2377,7 +2467,7 @@
             try { localStorage.setItem('tatyana_drive_photos_v4', JSON.stringify(DRIVE_PHOTOS)); } catch (e) {}
             renderMenu();
             renderCart(calculateOrder());
-            openPhotoMapperModal();
+            renderPhotoMapperGrid();
             showToast('Фото обновлено ✅');
         }
         function resetCustomPhotoMap() {
@@ -2385,7 +2475,7 @@
             try { localStorage.removeItem('tatyana_drive_photos_v4'); } catch (e) {}
             renderMenu();
             renderCart(calculateOrder());
-            openPhotoMapperModal();
+            renderPhotoMapperGrid();
             showToast('Привязка фото сброшена');
         }
 
@@ -2400,21 +2490,17 @@
         }
 
         window.onload = function () {
-            try {
-                if (window.Telegram && window.Telegram.WebApp) {
+            if (window.Telegram && window.Telegram.WebApp) {
+                try {
                     window.Telegram.WebApp.ready();
                     window.Telegram.WebApp.expand();
-                }
-            } catch (e) {}
+                } catch (e) {}
+            }
 
-            // Показываем кнопку «👨‍🍳 Админ / Повар» и «📷 Фото» ТОЛЬКО администраторам
             if (IS_ADMIN) {
                 document.getElementById('nav-chef')?.classList.remove('hidden');
                 document.getElementById('btn-photo-mapper')?.classList.remove('hidden');
-                const urlParams = new URLSearchParams(window.location.search);
-                if (urlParams.get('role') === 'admin') {
-                    switchView('chef');
-                }
+                switchView('chef');
             }
 
             const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
@@ -2425,416 +2511,3 @@
     </script>
 </body>
 </html>
-```
-
-```python:Бот с разделением прав Клиент / Админ и командой /admin:bot.py
-import asyncio
-import json
-import logging
-import os
-from datetime import datetime
-from aiogram import Bot, Dispatcher, F, types
-from aiogram.filters import CommandStart, Command
-from aiogram.fsm.context import FSMContext
-from aiogram.fsm.state import State, StatesGroup
-from aiogram.fsm.storage.memory import MemoryStorage
-from aiogram.types import (
-    InlineKeyboardButton,
-    InlineKeyboardMarkup,
-    KeyboardButton,
-    ReplyKeyboardMarkup,
-    WebAppInfo,
-    FSInputFile,
-)
-
-# ==================== НАСТРОЙКИ БОТА «МАГИЯ ВКУСА» ====================
-BOT_TOKEN = "9280230848:AAEmPq7-T-RB7Po_41TF9iV6w0AqL67Cs58"
-
-# Список Telegram ID администраторов и повара (можешь добавить сюда второй ID через запятую!)
-ADMIN_IDS = [9274405891]
-
-WEBAPP_URL = "https://decorativcreator-debug.github.io/magiya-vkusa/"
-
-logging.basicConfig(level=logging.INFO)
-bot = Bot(token=BOT_TOKEN)
-dp = Dispatcher(storage=MemoryStorage())
-
-ORDERS_DB = {}
-
-
-class CourierEtaState(StatesGroup):
-    waiting_for_eta = State()
-
-
-def is_admin(user_id: int) -> bool:
-    return user_id in ADMIN_IDS
-
-
-def format_idr(amount: int) -> str:
-    return f"{int(amount):,}".replace(",", " ") + " IDR"
-
-
-def build_admin_keyboard(order_id: int, client_id: int) -> InlineKeyboardMarkup:
-    """Кнопки управления статусами заказа для повара / администратора."""
-    return InlineKeyboardMarkup(
-        inline_keyboard=[
-            [
-                InlineKeyboardButton(
-                    text="✅ Принят в работу",
-                    callback_data=f"status:accepted:{order_id}:{client_id}",
-                ),
-                InlineKeyboardButton(
-                    text="🍳 Заказ готов",
-                    callback_data=f"status:ready:{order_id}:{client_id}",
-                ),
-            ],
-            [
-                InlineKeyboardButton(
-                    text="🛵 Курьер выехал (+ время)",
-                    callback_data=f"status:courier:{order_id}:{client_id}",
-                ),
-            ],
-            [
-                InlineKeyboardButton(
-                    text="🎉 Доставлен",
-                    callback_data=f"status:delivered:{order_id}:{client_id}",
-                ),
-            ],
-        ]
-    )
-
-
-def generate_order_pdf(order_data: dict, client_name: str) -> str:
-    """Генерирует персональный PDF-лист заказа для клиента."""
-    from reportlab.lib.pagesizes import A4
-    from reportlab.lib import colors
-    from reportlab.pdfgen import canvas
-    from reportlab.pdfbase import pdfmetrics
-    from reportlab.pdfbase.ttfonts import TTFont
-
-    order_id = order_data.get("order_id", 109)
-    filename = f"magiya_vkusa_order_{order_id}.pdf"
-
-    font_name = "Helvetica"
-    for candidate in [
-        "/System/Library/Fonts/Supplemental/Arial Unicode.ttf",
-        "/System/Library/Fonts/Supplemental/Arial.ttf",
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-    ]:
-        if os.path.exists(candidate):
-            try:
-                pdfmetrics.registerFont(TTFont("CustomCyr", candidate))
-                font_name = "CustomCyr"
-                break
-            except Exception:
-                pass
-
-    c = canvas.Canvas(filename, pagesize=A4)
-    w, h = A4
-
-    c.setFillColor(colors.HexColor("#FCF8F1"))
-    c.rect(0, 0, w, h, fill=1, stroke=0)
-
-    c.setStrokeColor(colors.HexColor("#9E6F34"))
-    c.setLineWidth(1.2)
-    c.rect(28, 28, w - 56, h - 56, fill=0, stroke=1)
-
-    y = h - 75
-    c.setFillColor(colors.HexColor("#231D17"))
-    c.setFont(font_name, 24)
-    c.drawCentredString(w / 2, y, "Магия вкуса • Авторское меню")
-
-    y -= 22
-    c.setFillColor(colors.HexColor("#8D5F25"))
-    c.setFont(font_name, 11)
-    c.drawCentredString(w / 2, y, f"ПЕРСОНАЛЬНЫЙ ЛИСТ ЗАКАЗА #{order_id}")
-
-    y -= 20
-    c.setFillColor(colors.HexColor("#5C5043"))
-    c.setFont(font_name, 10)
-    meta = (
-        f"Клиент: {client_name} • {order_data.get('days', 3)} дн • "
-        f"{order_data.get('persons', 2)} перс ({order_data.get('total_servings', 0)} порц.)"
-    )
-    c.drawCentredString(w / 2, y, meta)
-
-    y -= 16
-    delivery = (
-        f"Доставка: {order_data.get('delivery_date', '')}, "
-        f"{order_data.get('delivery_slot', '')} ({order_data.get('district', '')})"
-    )
-    c.drawCentredString(w / 2, y, delivery)
-
-    y -= 24
-    c.setStrokeColor(colors.HexColor("#C39352"))
-    c.line(48, y, w - 48, y)
-
-    y -= 24
-    c.setFillColor(colors.HexColor("#8D5F25"))
-    c.setFont(font_name, 11)
-    c.drawString(48, y, "СОСТАВ ВАШЕГО РАЦИОНА:")
-
-    y -= 20
-    c.setFont(font_name, 10)
-    for idx, dish in enumerate(order_data.get("dishes", []), start=1):
-        if y < 170:
-            break
-        c.setFillColor(colors.HexColor("#231D17"))
-        line_left = f"{idx}. {dish['name']} — {dish['servings']} порц. ({dish['storage']})"
-        line_right = format_idr(dish["price"])
-        c.drawString(48, y, line_left[:68])
-        c.drawRightString(w - 48, y, line_right)
-        y -= 18
-
-    y -= 12
-    c.setFillColor(colors.HexColor("#F3EADB"))
-    c.roundRect(48, y - 34, w - 96, 44, 8, fill=1, stroke=0)
-    c.setFillColor(colors.HexColor("#231D17"))
-    c.setFont(font_name, 10)
-    kbju_line = (
-        f"Итоговое КБЖУ заказа: {order_data.get('total_kcal', 0)} ккал • "
-        f"Б {order_data.get('total_p', 0)}г • Ж {order_data.get('total_f', 0)}г • У {order_data.get('total_c', 0)}г"
-    )
-    c.drawString(60, y - 16, kbju_line)
-
-    y -= 62
-    c.setFillColor(colors.HexColor("#2B231B"))
-    c.roundRect(48, y - 12, w - 96, 36, 8, fill=1, stroke=0)
-    c.setFillColor(colors.HexColor("#EFD5A5"))
-    c.setFont(font_name, 13)
-    c.drawString(60, y + 2, "ИТОГО К ОПЛАТЕ:")
-    c.drawRightString(w - 60, y + 2, format_idr(order_data.get("grand_total", 0)))
-
-    y -= 55
-    c.setFillColor(colors.HexColor("#3A2F24"))
-    c.setFont(font_name, 10)
-    c.drawCentredString(
-        w / 2,
-        y,
-        "«Благодарим вас за доверие! Каждое блюдо приготовлено с теплом, заботой",
-    )
-    y -= 15
-    c.drawCentredString(
-        w / 2,
-        y,
-        "о вашем здоровье и любовью к вкусам Бали. Будем искренне ждать вас снова!»",
-    )
-    y -= 28
-    c.setFillColor(colors.HexColor("#8D5F25"))
-    c.setFont(font_name, 12)
-    c.drawCentredString(w / 2, y, "✍️  С благодарностью, ваш Шеф • Магия вкуса")
-
-    c.save()
-    return filename
-
-
-# ==================== 1. СТАРТ БОТА ДЛЯ КЛИЕНТА ====================
-@dp.message(CommandStart())
-async def cmd_start(message: types.Message):
-    kb = ReplyKeyboardMarkup(
-        keyboard=[
-            [
-                KeyboardButton(
-                    text="🍽️ Открыть меню «Магия вкуса»",
-                    web_app=WebAppInfo(url=WEBAPP_URL),
-                )
-            ]
-        ],
-        resize_keyboard=True,
-    )
-    await message.answer(
-        "✨ <b>Добро пожаловать в «Магию вкуса»!</b>\n\n"
-        "Домашнее и авторское меню на Бали в порционных контейнерах на 2–7 дней "
-        "(свежее охлаждённое или в заморозку).\n\n"
-        "👇 Нажмите большую кнопку ниже, чтобы собрать рацион, увидеть расчёт КБЖУ и оформить заказ:",
-        parse_mode="HTML",
-        reply_markup=kb,
-    )
-
-
-# ==================== 2. ЗАКРЫТАЯ КОМАНДА /admin ДЛЯ ПОВАРА И АДМИНА ====================
-@dp.message(Command("admin"))
-async def cmd_admin(message: types.Message):
-    if not is_admin(message.from_user.id):
-        await message.answer("⛔ Этот раздел доступен только администраторам и шеф-повару.")
-        return
-
-    admin_kb = InlineKeyboardMarkup(
-        inline_keyboard=[
-            [
-                InlineKeyboardButton(
-                    text="👨‍🍳 Открыть панель админа / закупку",
-                    web_app=WebAppInfo(url=f"{WEBAPP_URL}?role=admin"),
-                )
-            ]
-        ]
-    )
-    await message.answer(
-        "👨‍🍳 <b>Панель управления «Магия вкуса»</b>\n\n"
-        f"Ваш Telegram ID: <code>{message.from_user.id}</code>\n"
-        "Все входящие заказы от клиентов приходят сюда автоматически с кнопками смены статусов.",
-        parse_mode="HTML",
-        reply_markup=admin_kb,
-    )
-
-
-# ==================== 3. ПРИЁМ ЗАКАЗА ИЗ MINI APP ====================
-@dp.message(F.web_app_data)
-async def handle_webapp_order(message: types.Message):
-    try:
-        data = json.loads(message.web_app_data.data)
-    except Exception:
-        await message.answer("Не удалось прочитать данные заказа. Попробуйте ещё раз.")
-        return
-
-    order_id = int(datetime.now().strftime("%H%M%S"))
-    data["order_id"] = order_id
-    client_id = message.from_user.id
-    client_name = message.from_user.full_name
-    username = f"@{message.from_user.username}" if message.from_user.username else "без username"
-
-    ORDERS_DB[order_id] = {
-        "data": data,
-        "client_id": client_id,
-        "client_name": client_name,
-    }
-
-    dishes_lines = "\n".join(
-        f"• <b>{d['name']}</b> — {d['servings']} порц. ({d['storage']}) — {format_idr(d['price'])}"
-        for d in data.get("dishes", [])
-    )
-
-    # 1. Отправляем клиенту подтверждение + персональный PDF-чек
-    await message.answer(
-        f"🧾 <b>Ваш заказ #{order_id} принят и передан шеф-повару!</b>\n\n"
-        f"📦 Формат: <b>{data.get('days')} дн • {data.get('persons')} перс ({data.get('total_servings')} порц.)</b>\n"
-        f"📅 Доставка: <b>{data.get('delivery_date')}, {data.get('delivery_slot')}</b> ({data.get('district')})\n"
-        f"🔥 Итого КБЖУ: <b>{data.get('total_kcal')} ккал</b> (Б {data.get('total_p')}г • Ж {data.get('total_f')}г • У {data.get('total_c')}г)\n"
-        f"💰 Итого: <b>{format_idr(data.get('grand_total', 0))}</b>\n\n"
-        f"Я буду присылать вам сюда уведомления, как только повар примет заказ в работу, приготовит блюда и отправит курьера! ✨",
-        parse_mode="HTML",
-    )
-
-    try:
-        pdf_path = generate_order_pdf(data, client_name)
-        await message.answer_document(
-            FSInputFile(pdf_path),
-            caption="📄 Ваш персональный лист заказа с КБЖУ и благодарностью от шефа",
-        )
-        if os.path.exists(pdf_path):
-            os.remove(pdf_path)
-    except Exception as e:
-        logging.warning(f"PDF generation skipped: {e}")
-
-    # 2. Отправляем карточку заказа ВСЕМ администраторам из ADMIN_IDS
-    comment_block = (
-        f"\n💬 <b>Комментарий клиента:</b> {data.get('comment')}\n"
-        if data.get("comment")
-        else ""
-    )
-    admin_text = (
-        f"🔥 <b>НОВЫЙ ЗАКАЗ #{order_id}</b>\n\n"
-        f"👤 <b>Клиент:</b> {client_name} ({username})\n"
-        f"📦 <b>Формат:</b> {data.get('days')} дн • {data.get('persons')} перс ({data.get('total_servings')} порц.)\n"
-        f"📅 <b>Доставка:</b> {data.get('delivery_date')}, {data.get('delivery_slot')}\n"
-        f"📍 <b>Район:</b> {data.get('district')}\n"
-        f"{comment_block}\n"
-        f"🍳 <b>Состав заказа:</b>\n{dishes_lines}\n\n"
-        f"💰 <b>ИТОГО: {format_idr(data.get('grand_total', 0))}</b>\n\n"
-        f"👇 <b>Управление статусом (клиент получит уведомление в ЛС):</b>"
-    )
-    for admin_chat_id in ADMIN_IDS:
-        try:
-            await bot.send_message(
-                chat_id=admin_chat_id,
-                text=admin_text,
-                parse_mode="HTML",
-                reply_markup=build_admin_keyboard(order_id, client_id),
-            )
-        except Exception as e:
-            logging.warning(f"Failed to notify admin {admin_chat_id}: {e}")
-
-
-# ==================== 4. ПЕРЕКЛЮЧЕНИЕ СТАТУСОВ АДМИНОМ / ПОВАРОМ ====================
-@dp.callback_query(F.data.startswith("status:"))
-async def handle_status_button(callback: types.CallbackQuery, state: FSMContext):
-    if not is_admin(callback.from_user.id):
-        await callback.answer("Недостаточно прав", show_alert=True)
-        return
-
-    _, status_key, order_id_str, client_id_str = callback.data.split(":")
-    order_id = int(order_id_str)
-    client_id = int(client_id_str)
-
-    if status_key == "courier":
-        await state.set_state(CourierEtaState.waiting_for_eta)
-        await state.update_data(order_id=order_id, client_id=client_id)
-        await callback.message.answer(
-            f"🛵 <b>Заказ #{order_id}:</b> напишите ответным сообщением ориентировочное время прибытия курьера (например, <code>12:45</code> или <code>через 35 минут</code>):",
-            parse_mode="HTML",
-        )
-        await callback.answer()
-        return
-
-    messages_map = {
-        "accepted": (
-            f"✅ <b>Заказ #{order_id} принят в работу!</b>\n\n"
-            f"Шеф-повар подтвердил ваш заказ и приступает к закупке свежих продуктов и приготовлению. 👨‍🍳"
-        ),
-        "ready": (
-            f"🍳 <b>Ваш заказ #{order_id} готов и упакован!</b>\n\n"
-            f"Все блюда бережно расфасованы по порционным контейнерам и ожидают передачи курьеру. 🥡"
-        ),
-        "delivered": (
-            f"🎉 <b>Заказ #{order_id} доставлен! Приятного аппетита!</b>\n\n"
-            f"Благодарим вас за доверие к «Магии вкуса»! Будем искренне ждать вас снова. ✨"
-        ),
-    }
-
-    client_msg = messages_map.get(status_key)
-    if client_msg:
-        await bot.send_message(chat_id=client_id, text=client_msg, parse_mode="HTML")
-        await callback.answer("Статус отправлен клиенту в Telegram ✅", show_alert=True)
-
-
-@dp.message(CourierEtaState.waiting_for_eta)
-async def handle_courier_eta_input(message: types.Message, state: FSMContext):
-    if not is_admin(message.from_user.id):
-        return
-
-    data = await state.get_data()
-    order_id = data.get("order_id")
-    client_id = data.get("client_id")
-    eta_text = message.text.strip()
-
-    await bot.send_message(
-        chat_id=client_id,
-        text=(
-            f"🛵 <b>Курьер выехал к вам с заказом #{order_id}!</b>\n\n"
-            f"Ваш рацион «Магия вкуса» уже в пути. Ожидайте доставку приблизительно в <b>{eta_text}</b>."
-        ),
-        parse_mode="HTML",
-    )
-    await message.answer(
-        f"✅ Клиенту отправлено уведомление о выезде курьера (время прибытия: <b>{eta_text}</b>).",
-        parse_mode="HTML",
-    )
-    await state.clear()
-
-
-async def main():
-    print("✅ Бот «Магия вкуса» (@magiya_vkusa_cheff_bot) успешно запущен!")
-    await dp.start_polling(bot)
-
-
-if __name__ == "__main__":
-    asyncio.run(main())
-```
-
-### Как обновить за 1 минуту (3 простых шага):
-1. **Скачай новый `index.html`** и загрузи его на GitHub (`https://github.com/decorativcreator-debug/magiya-vkusa/upload/main` → **Commit changes**), чтобы у клиентов пропали кнопки админки и осталась только витрина + корзина.
-2. **Убери лишнюю левую кнопку Menu в `@BotFather`** (чтобы клиенты открывали приложение только через нижнюю кнопку клавиатуры после `/start`, где Telegram разрешает передавать заказ `sendData`):
-   * Открой `@BotFather` → `/mybots` → `@magiya_vkusa_cheff_bot` → **Bot Settings** → **Menu Button** → **Remove menu button** (или отправь `/setmenubutton` и выбери *default*).
-3. **Обнови `bot.py` на Mac и перезапусти его:**
-   * Если захочешь добавить второго администратора — просто допиши его Telegram ID в строчку `ADMIN_IDS = [9274405891, ВТОРОЙ_ID]` в `bot.py` и `ADMIN_TELEGRAM_IDS = [9274405891, ВТОРОЙ_ID]` в `index.html`.
-   * Для входа в админку напиши боту команду **`/admin`**.
