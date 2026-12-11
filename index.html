@@ -855,20 +855,25 @@
 
     <script>
         /* =========================================================================
-           0. КОНТРОЛЬ ДОСТУПА (КЛИЕНТ vs АДМИН / ПОВАР)
+           0. КОНТРОЛЬ ДОСТУПА (КЛИЕНТ vs АДМИН / ПОВАР) + ЗАГРУЗКА ЗАКАЗА ПО ССЫЛКЕ
            ========================================================================= */
-        // Панель «Админ / Повар» и кнопка «Фото» скрыты при обычном открытии меню
-        // и открываются ТОЛЬКО по специальной команде /admin в боте (?role=admin)
-        function checkIsAdmin() {
-            const urlParams = new URLSearchParams(window.location.search);
-            return urlParams.get('role') === 'admin';
+        const URL_PARAMS = new URLSearchParams(window.location.search);
+        const IS_ADMIN = URL_PARAMS.get('role') === 'admin';
+
+        function decodeOrderFromUrl() {
+            const raw = URL_PARAMS.get('order');
+            if (!raw) return null;
+            try {
+                const b64 = raw.replace(/-/g, '+').replace(/_/g, '/');
+                const jsonStr = decodeURIComponent(escape(atob(b64)));
+                return JSON.parse(jsonStr);
+            } catch (e) {
+                console.warn('Не удалось прочитать заказ из URL:', e);
+                return null;
+            }
         }
+        const INCOMING_ADMIN_ORDER = IS_ADMIN ? decodeOrderFromUrl() : null;
 
-        const IS_ADMIN = checkIsAdmin();
-
-        /* =========================================================================
-           1. ФОТОГРАФИИ (ОСНОВНОЕ МЕНЮ + КОРЗИНА ВИД СВЕРХУ)
-           ========================================================================= */
         function driveThumbUrl(fileId) {
             return `https://drive.google.com/thumbnail?id=${fileId}&sz=w800`;
         }
@@ -1906,14 +1911,21 @@
         }
 
         function renderChefView(calc) {
+            const src = INCOMING_ADMIN_ORDER;
             document.getElementById('chef-store-badge').textContent = 'Pepito Market';
-            document.getElementById('chef-format').textContent = `${calc.effectiveDays} дн • ${calc.effectivePersons} перс (${calc.totalServings} порц.)`;
-            const dateVal = document.getElementById('delivery-date')?.value || 'Ближайший день';
-            const slotVal = document.getElementById('delivery-slot')?.value || '';
-            document.getElementById('chef-delivery-time').textContent = `${dateVal}, ${slotVal}`;
-            document.getElementById('chef-district').textContent = DISTRICTS[state.district].label;
+            if (src) {
+                document.getElementById('chef-format').textContent = `${src.days} дн • ${src.persons} перс (${src.total_servings} порц.) — Заказ #${src.order_id || ''}`;
+                document.getElementById('chef-delivery-time').textContent = `${src.delivery_date || ''}, ${src.delivery_slot || ''}`;
+                document.getElementById('chef-district').textContent = src.district || 'Убуд / Мас';
+            } else {
+                document.getElementById('chef-format').textContent = `${calc.effectiveDays} дн • ${calc.effectivePersons} перс (${calc.totalServings} порц.)`;
+                const dateVal = document.getElementById('delivery-date')?.value || 'Ближайший день';
+                const slotVal = document.getElementById('delivery-slot')?.value || '';
+                document.getElementById('chef-delivery-time').textContent = `${dateVal}, ${slotVal}`;
+                document.getElementById('chef-district').textContent = DISTRICTS[state.district].label;
+            }
 
-            const comment = (document.getElementById('client-comment')?.value || '').trim();
+            const comment = src ? (src.comment || '').trim() : (document.getElementById('client-comment')?.value || '').trim();
             const commentBox = document.getElementById('chef-comment-box');
             if (comment) {
                 commentBox.classList.remove('hidden');
@@ -2283,9 +2295,12 @@
                 shopping_discount: Math.round(calc.shoppingDiscount),
                 grand_total: Math.round(calc.grandTotal),
                 dishes: calc.itemsDetail.map(it => ({
+                    id: it.dish.id,
+                    variantId: it.cfg.variantId || null,
                     name: it.dish.name,
                     servings: it.servings,
                     storage: it.cfg.storage === 'frozen' ? 'Заморозка' : 'Свежее',
+                    ovenReady: !!it.cfg.ovenReady,
                     price: Math.round(it.lineGroceries)
                 }))
             };
@@ -2497,15 +2512,34 @@
                 } catch (e) {}
             }
 
-            if (IS_ADMIN) {
-                document.getElementById('nav-chef')?.classList.remove('hidden');
-                document.getElementById('btn-photo-mapper')?.classList.remove('hidden');
-                switchView('chef');
-            }
-
             const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
             const dateInput = document.getElementById('delivery-date');
             if (dateInput) dateInput.value = tomorrow;
+
+            if (IS_ADMIN) {
+                document.getElementById('nav-chef')?.classList.remove('hidden');
+                document.getElementById('btn-photo-mapper')?.classList.remove('hidden');
+
+                // Если открыто из карточки заказа в Telegram — загружаем именно этот заказ в лист закупки
+                if (INCOMING_ADMIN_ORDER && Array.isArray(INCOMING_ADMIN_ORDER.dishes)) {
+                    state.days = INCOMING_ADMIN_ORDER.days || 3;
+                    state.persons = INCOMING_ADMIN_ORDER.persons || 2;
+                    state.cart = {};
+                    INCOMING_ADMIN_ORDER.dishes.forEach(d => {
+                        if (!d.id) return;
+                        const dishDays = Math.max(1, Math.round((d.servings || 1) / state.persons));
+                        state.cart[d.id] = {
+                            selected: true,
+                            days: Math.min(state.days, dishDays),
+                            storage: d.storage === 'Заморозка' ? 'frozen' : 'fresh',
+                            ovenReady: !!d.ovenReady,
+                            variantId: d.variantId || null
+                        };
+                    });
+                }
+                switchView('chef');
+            }
+
             updateAll();
         };
     </script>
