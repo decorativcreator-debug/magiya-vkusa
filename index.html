@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Магия вкуса — Авторское меню</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Библиотеки для генерации персонального PDF-чека заказа -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Marck+Script&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream-bg: #f4ece0;
+            --cream-light: #fbf7f0;
+            --sand-soft: #ebe0d0;
+            --espresso: #231d17;
+            --bronze: #9e6f34;
+            --bronze-light: #c39352;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--cream-bg);
+            color: var(--espresso);
+            -webkit-tap-highlight-color: transparent;
+            background-image:
+                radial-gradient(ellipse 85% 45% at 50% 0%, rgba(255, 252, 245, 0.9) 0%, transparent 65%),
+                radial-gradient(circle at 12% 35%, rgba(195, 147, 82, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 88% 72%, rgba(158, 111, 52, 0.07) 0%, transparent 50%);
+            background-attachment: fixed;
+        }
+        .font-luxury { font-family: 'Cormorant Garamond', Georgia, serif; }
+        .font-editorial { font-family: 'Montserrat', 'Inter', sans-serif; }
+        .font-script { font-family: 'Great Vibes', 'Marck Script', cursive; }
+        .fade-in { animation: fadeIn 0.25s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .checked-item { text-decoration: line-through; color: #a39789; }
+        .luxury-dish-card {
+            background: linear-gradient(160deg, rgba(255, 253, 248, 0.96) 0%, rgba(248, 241, 230, 0.94) 100%);
+            border: 1px solid rgba(158, 111, 52, 0.22);
+            box-shadow: 0 12px 28px -12px rgba(72, 52, 26, 0.14), 0 2px 6px rgba(72, 52, 26, 0.05);
+            transition: transform 0.22s ease, border-color 0.22s ease;
+        }
+        .luxury-dish-card.in-cart {
+            border-color: rgba(158, 111, 52, 0.85);
+            background: linear-gradient(160deg, #fffdf8 0%, #f7edd9 100%);
+        }
+        .chef-poster-frame {
+            position: relative;
+            width: 124px;
+            aspect-ratio: 3 / 4;
+            border-radius: 16px;
+            overflow: hidden;
+            background: radial-gradient(circle at 30% 25%, #fffcf6 0%, #e7d8c1 100%);
+            border: 1.5px solid rgba(158, 111, 52, 0.38);
+            flex-shrink: 0;
+        }
+        .chef-poster-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .travertine-tabletop {
+            background-color: #e9dfd0;
+            background-image: radial-gradient(circle at 18% 15%, rgba(255, 252, 245, 0.8) 0%, transparent 50%);
+        }
+        .meal-prep-box {
+            border-radius: 18px;
+            padding: 5px;
+            background: linear-gradient(145deg, rgba(255,255,255,0.92) 0%, rgba(226,218,205,0.65) 100%);
+            box-shadow: 0 10px 20px -6px rgba(68, 49, 24, 0.22);
+        }
+        .meal-prep-inner { border-radius: 13px; overflow: hidden; background: #231d17; position: relative; }
+        .topdown-plate-crop {
+            width: 100%; height: 100%; object-fit: cover;
+            object-position: 50% 62%; transform: scale(1.4); display: block;
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased">
+
+    <header class="sticky top-0 z-40 bg-[#f8f1e6]/95 backdrop-blur-md border-b border-[#b08346]/25 shadow-sm">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#352b21] to-[#1d1712] border border-[#c39352]/65 flex items-center justify-center shadow-md">
+                    <span class="font-script text-2xl text-[#efd5a5] leading-none pt-1">МВ</span>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-script text-2xl sm:text-[26px] text-[#231d17] leading-none">Магия вкуса</span>
+                        <span class="text-[9px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded bg-[#9e6f34]/12 text-[#8d5f25] border border-[#9e6f34]/30">Mini App</span>
+                    </div>
+                    <div class="text-[11px] text-[#726658]">Авторское меню • Заготовки & Заморозка • Бали</div>
+                </div>
+            </div>
+
+            <nav class="flex items-center bg-[#ebe0d0] p-1 rounded-xl border border-[#b08346]/25 text-xs font-medium">
+                <button type="button" id="nav-client" onclick="switchView('client')" class="px-3 py-1.5 rounded-lg transition-all bg-[#2b231b] text-[#f9f3e8] font-bold shadow-sm cursor-pointer">
+                    🍽️ Меню
+                </button>
+                <button type="button" id="nav-cart" onclick="switchView('cart')" class="px-3 py-1.5 rounded-lg transition-all text-[#5c5043] hover:text-[#231d17] flex items-center gap-1.5 cursor-pointer">
+                    🥡 Корзина
+                    <span id="nav-cart-badge" class="px-1.5 py-0.2 rounded-full bg-[#9e6f34]/20 text-[#7d521d] text-[10px] font-bold">0</span>
+                </button>
+                <button type="button" id="nav-chef" onclick="switchView('chef')" class="px-3 py-1.5 rounded-lg transition-all text-[#5c5043] hover:text-[#231d17] cursor-pointer">
+                    👨‍🍳 Админ / Повар
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-3 sm:px-6 py-4 pb-28">
+        <section id="order-config-bar" class="bg-[#fcf8f1]/95 rounded-2xl shadow-sm border border-[#b08346]/25 p-3.5 sm:p-4 mb-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2.5 border-b border-[#b08346]/18">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-editorial text-xs font-bold uppercase tracking-[0.14em] text-[#8d5f25]">Параметры рациона</span>
+                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#9e6f34]/10 text-[#7d521d] border border-[#9e6f34]/25">
+                        Мин. работа повара: 1 000 000 IDR
+                    </span>
+                </div>
+                <button type="button" id="btn-reset-all" onclick="resetAll()" class="hidden text-xs font-semibold px-3 py-1.5 rounded-xl bg-rose-50 text-rose-800 hover:bg-rose-100 border border-rose-200 transition cursor-pointer">
+                    ✕ Сбросить
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="bg-[#f3eadb] rounded-xl p-2.5 border border-[#b08346]/18">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-[10px] font-editorial font-bold text-[#726658] uppercase tracking-wider">Срок заготовок</span>
+                        <span id="days-hint" class="text-[10px] text-[#9e6f34] font-semibold">3 дня</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-1" id="days-selector"></div>
+                </div>
+
+                <div class="bg-[#f3eadb] rounded-xl p-2.5 border border-[#b08346]/18">
+                    <div class="text-[10px] font-editorial font-bold text-[#726658] uppercase tracking-wider mb-1.5">Персоны</div>
+                    <div class="flex items-center justify-between">
+                        <button type="button" onclick="changePersons(-1)" class="w-8 h-8 rounded-lg bg-[#fffdf9] border border-[#b08346]/30 text-[#231d17] font-bold hover:border-[#9e6f34] transition cursor-pointer">−</button>
+                        <div class="text-center">
+                            <span id="persons-display" class="text-base font-bold text-[#231d17]">2</span>
+                            <span id="persons-label" class="text-xs text-[#726658] ml-1">персоны</span>
+                        </div>
+                        <button type="button" onclick="changePersons(1)" class="w-8 h-8 rounded-lg bg-[#fffdf9] border border-[#b08346]/30 text-[#231d17] font-bold hover:border-[#9e6f34] transition cursor-pointer">+</button>
+                    </div>
+                </div>
+
+                <div class="bg-[#f3eadb] rounded-xl p-2.5 border border-[#b08346]/18 flex flex-col justify-between gap-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <label for="district-select" class="text-[10px] font-editorial font-bold text-[#726658] uppercase tracking-wider">Район</label>
+                        <select id="district-select" onchange="setDistrict(this.value)" class="text-xs font-semibold bg-[#fffdf9] border border-[#b08346]/30 rounded-lg px-2 py-1 text-[#231d17]">
+                            <option value="ubud">Убуд / Мас (150к)</option>
+                            <option value="sanur">Санур (180к)</option>
+                            <option value="canggu">Чангу / Семиньяк (200к)</option>
+                            <option value="bukit">Улувату / Букит (250к)</option>
+                        </select>
+                    </div>
+                    <label class="flex items-center justify-between cursor-pointer select-none pt-0.5">
+                        <span class="text-[11px] font-medium text-[#4a4035]">🥗 На пару / без масла</span>
+                        <input id="diet-mode-toggle" type="checkbox" onchange="toggleDietMode(this.checked)" class="w-4 h-4 accent-[#9e6f34] rounded cursor-pointer">
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <div id="view-client" class="fade-in">
+            <section class="relative overflow-hidden rounded-3xl border border-[#b08346]/35 bg-gradient-to-b from-[#fffdf8] via-[#f7efe2] to-[#efe3cf] px-5 py-7 mb-5 text-center shadow-md">
+                <div class="relative inline-block px-7 sm:px-14 py-5 border border-[#9e6f34]/45 rounded-2xl bg-[#fffdf8]/85 max-w-2xl">
+                    <h1 class="font-script text-5xl sm:text-6xl text-[#231d17] leading-none pt-1">Магия вкуса</h1>
+                    <div class="flex items-center justify-center gap-3 mt-2.5">
+                        <span class="h-px w-8 sm:w-12 bg-[#9e6f34]/55"></span>
+                        <span class="font-editorial text-xs sm:text-sm font-semibold uppercase tracking-[0.28em] text-[#8d5f25]">Авторское меню</span>
+                        <span class="h-px w-8 sm:w-12 bg-[#9e6f34]/55"></span>
+                    </div>
+                </div>
+                <p class="mt-3.5 text-xs sm:text-sm text-[#64584b] max-w-xl mx-auto">
+                    Домашняя и авторская рецептура в порционных контейнерах на 2–7 дней — свежее охлаждённое или в заморозку
+                </p>
+            </section>
+
+            <section class="bg-[#fcf8f1] rounded-2xl p-4 mb-5 border border-[#b08346]/25 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <div class="text-[11px] text-[#726658] font-medium">Баланс КБЖУ (в среднем в день на 1 персону)</div>
+                        <div class="flex items-baseline gap-2 mt-0.5">
+                            <span id="kbju-kcal" class="font-luxury text-3xl font-bold text-[#9e6f34] leading-none">0</span>
+                            <span class="text-xs text-[#726658]">ккал</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 text-center">
+                        <div class="bg-[#f4ece0] rounded-xl py-1.5 px-3 border border-[#b08346]/15">
+                            <div class="text-[10px] text-[#726658] uppercase font-semibold">Белки</div>
+                            <div id="kbju-protein" class="text-sm font-bold text-sky-800">0 г</div>
+                        </div>
+                        <div class="bg-[#f4ece0] rounded-xl py-1.5 px-3 border border-[#b08346]/15">
+                            <div class="text-[10px] text-[#726658] uppercase font-semibold">Жиры</div>
+                            <div id="kbju-fat" class="text-sm font-bold text-[#9e6f34]">0 г</div>
+                        </div>
+                        <div class="bg-[#f4ece0] rounded-xl py-1.5 px-3 border border-[#b08346]/15">
+                            <div class="text-[10px] text-[#726658] uppercase font-semibold">Углеводы</div>
+                            <div id="kbju-carbs" class="text-sm font-bold text-emerald-800">0 г</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div id="menu-grid" class="space-y-7"></div>
+        </div>
+
+        <div id="view-cart" class="hidden fade-in">
+            <div id="cart-empty-state" class="hidden bg-[#fcf8f1] rounded-2xl p-10 text-center border border-[#b08346]/30 shadow-sm">
+                <div class="text-4xl mb-2">🥡</div>
+                <h3 class="font-luxury text-2xl font-bold text-[#231d17]">Корзина пока пуста</h3>
+                <p class="text-sm text-[#726658] mt-1 mb-5">Перейдите в меню и добавьте блюда для расчёта порций и контейнеров.</p>
+                <button type="button" onclick="switchView('client')" class="px-5 py-2.5 rounded-xl bg-[#2b231b] text-[#f9f3e8] text-sm font-bold hover:bg-[#3e3227] transition cursor-pointer">Перейти в меню</button>
+            </div>
+
+            <div id="cart-content" class="space-y-5">
+                <section class="travertine-tabletop rounded-3xl p-4 sm:p-6 shadow-md border border-[#b08346]/30">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <div>
+                            <div class="font-editorial text-[10px] font-bold uppercase tracking-[0.25em] text-[#8d5f25]">Сформированный заказ</div>
+                            <h2 class="font-luxury text-2xl sm:text-3xl font-bold text-[#231d17]">Ваш Meal Prep в контейнерах</h2>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span id="prep-badge-containers" class="px-2.5 py-0.5 rounded-full bg-[#fcf8f1] text-[#8d5f25] text-[11px] font-bold border border-[#b08346]/30">🥡 0 шт. упаковки</span>
+                            <span id="prep-badge-macros" class="px-2.5 py-0.5 rounded-full bg-emerald-700/12 text-emerald-800 text-[11px] font-bold border border-emerald-700/25">0 ккал/день</span>
+                        </div>
+                    </div>
+                    <div id="meal-prep-visual-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+                </section>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="bg-[#fcf8f1] rounded-2xl shadow-sm border border-[#b08346]/25 p-4">
+                            <div class="flex items-center justify-between mb-3 pb-2 border-b border-[#b08346]/18">
+                                <h2 class="font-luxury text-xl font-bold text-[#231d17]">Состав и формат хранения</h2>
+                                <span id="cart-servings-summary" class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#f1e7d7] text-[#8d5f25]">0 порций</span>
+                            </div>
+                            <div id="cart-items-list" class="divide-y divide-[#b08346]/15"></div>
+                        </div>
+
+                        <div class="bg-[#fcf8f1] rounded-2xl shadow-sm border border-[#b08346]/25 p-4 space-y-3">
+                            <h3 class="font-editorial text-xs font-bold uppercase tracking-[0.14em] text-[#8d5f25]">📅 Доставка и пожелания повару</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-[#726658] mb-1">Дата доставки</label>
+                                    <input id="delivery-date" type="date" onchange="updateAll()" class="w-full rounded-xl bg-[#fffdf9] border border-[#b08346]/30 px-3 py-2 text-sm font-medium text-[#231d17]">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-[#726658] mb-1">Время</label>
+                                    <select id="delivery-slot" onchange="updateAll()" class="w-full rounded-xl bg-[#fffdf9] border border-[#b08346]/30 px-3 py-2 text-sm font-medium text-[#231d17]">
+                                        <option value="09:00 – 10:30 (Утро)">09:00 – 10:30 (Утро)</option>
+                                        <option value="12:00 – 13:30 (К обеду)">12:00 – 13:30 (К обеду)</option>
+                                        <option value="17:00 – 19:00 (К ужину)">17:00 – 19:00 (К ужину)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-[#726658] mb-1">Комментарий повару</label>
+                                <textarea id="client-comment" rows="2" placeholder="Например: без кинзы, заморозить блинчики..." class="w-full rounded-xl bg-[#fffdf9] border border-[#b08346]/30 px-3 py-2 text-sm text-[#231d17]"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5">
+                        <div class="bg-[#fcf8f1] rounded-2xl shadow-md border border-[#b08346]/35 p-4 sm:p-5 sticky top-20">
+                            <h2 class="font-luxury text-2xl font-bold text-[#231d17] mb-3.5 flex items-center justify-between">
+                                <span>Прозрачная смета</span>
+                                <span class="font-sans text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-[#9e6f34]/12 text-[#8d5f25] border border-[#9e6f34]/30">Pepito Market</span>
+                            </h2>
+
+                            <div class="space-y-2.5 text-sm">
+                                <div class="p-3 rounded-xl bg-[#f4ece0] border border-[#b08346]/18 flex justify-between font-semibold">
+                                    <span>1. Продукты к закупке</span>
+                                    <span id="sum-groceries" class="text-[#8d5f25] font-bold">0 IDR</span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-[#f4ece0] border border-[#b08346]/18 flex justify-between font-semibold">
+                                    <span>2. Бакалея повара</span>
+                                    <span id="sum-pantry">0 IDR</span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-[#f4ece0] border border-[#b08346]/18 flex justify-between font-semibold">
+                                    <span>3. Контейнеры (<span id="sum-containers-count">0</span> шт.)</span>
+                                    <span id="sum-containers">0 IDR</span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-[#f4ece0] border border-[#b08346]/18 flex justify-between font-semibold">
+                                    <span>4. Услуги повара</span>
+                                    <span id="sum-chef-fee" class="font-bold">0 IDR</span>
+                                </div>
+                                <div class="p-3 rounded-xl bg-[#f4ece0] border border-[#b08346]/18 flex justify-between font-semibold">
+                                    <span>5. Закупка и доставка</span>
+                                    <span id="sum-logistics" class="font-bold text-emerald-800">0 IDR</span>
+                                </div>
+
+                                <div class="p-3.5 rounded-2xl bg-[#2b231b] text-[#f9f3e8] border border-[#c39352]/45">
+                                    <div class="flex items-baseline justify-between">
+                                        <span class="text-xs font-bold uppercase tracking-wider text-[#efd5a5]">Итого к оплате</span>
+                                        <span id="sum-grand-total" class="font-luxury text-3xl font-bold text-[#efd5a5]">0 IDR</span>
+                                    </div>
+                                </div>
+
+                                <button type="button" onclick="submitOrder()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#c39352] to-[#9e6f34] hover:brightness-110 text-[#1d1712] font-extrabold text-sm shadow-lg transition cursor-pointer">
+                                    ✨ Отправить заказ повару в Telegram
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-chef" class="hidden fade-in">
+            <div class="max-w-3xl mx-auto bg-[#fffdf9] rounded-2xl p-5 border border-[#b08346]/25 shadow-sm space-y-4">
+                <div class="flex items-center justify-between border-b border-[#b08346]/20 pb-3">
+                    <div>
+                        <div class="font-bold text-base text-[#231d17]">🔥 Лист закупки для повара</div>
+                        <div id="chef-format" class="text-xs text-[#726658]">3 дн • 2 перс</div>
+                    </div>
+                    <button type="button" onclick="copyChefOrderText()" class="px-3 py-1.5 rounded-xl bg-[#2b231b] text-[#f9f3e8] text-xs font-bold cursor-pointer">
+                        📋 Копировать список
+                    </button>
+                </div>
+                <div id="chef-dishes-list" class="space-y-1.5 text-xs"></div>
+                <div id="chef-shopping-list" class="space-y-2"></div>
+            </div>
+        </div>
+    </main>
+
+    <div id="bottom-bar" class="fixed bottom-0 inset-x-0 z-30 bg-[#f8f1e6]/95 backdrop-blur-md border-t border-[#b08346]/30 px-3 sm:px-6 py-3 shadow-lg">
+        <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+            <div>
+                <div class="text-[11px] text-[#726658]">Итого за <span id="bar-summary" class="font-semibold text-[#231d17]">Корзина пуста</span></div>
+                <div class="font-luxury text-2xl sm:text-3xl font-bold text-[#231d17] leading-none" id="bar-total">0 IDR</div>
+            </div>
+            <button type="button" onclick="switchView('cart')" class="px-5 py-3 rounded-2xl bg-[#2b231b] hover:bg-[#3e3124] text-[#f7ecd7] font-extrabold text-xs sm:text-sm shadow-md border border-[#c39352]/40 transition flex items-center gap-2 cursor-pointer">
+                <span>🥡 Корзина и контейнеры</span>
+                <span>→</span>
+            </button>
+        </div>
+    </div>
+
+    <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-[#2b231b] text-[#f7ecd7] text-xs font-semibold px-4 py-2.5 rounded-full shadow-2xl border border-[#c39352]/50"></div>
+
+    <script>
+        const BOT_USERNAME = 'magiya_vkusa_cheff_bot';
+        const INGREDIENTS = {
+            beef: { name: 'Говядина', dept: '🥩 Мясо', unit: 'г', pepito: 295 },
+            chicken: { name: 'Куриное филе', dept: '🥩 Мясо', unit: 'г', pepito: 145 },
+            salmon: { name: 'Красная рыба', dept: '🐟 Рыба', unit: 'г', pepito: 495 },
+            prawns: { name: 'Креветки', dept: '🐟 Рыба', unit: 'г', pepito: 335 },
+            beet: { name: 'Свёкла', dept: '🥬 Овощи', unit: 'г', pepito: 65 },
+            cabbage: { name: 'Капуста', dept: '🥬 Овощи', unit: 'г', pepito: 36 },
+            potato: { name: 'Картофель', dept: '🥬 Овощи', unit: 'г', pepito: 42 },
+            sweetpot: { name: 'Батат', dept: '🥬 Овощи', unit: 'г', pepito: 48 },
+            carrot: { name: 'Морковь', dept: '🥬 Овощи', unit: 'г', pepito: 42 },
+            broccoli: { name: 'Брокколи', dept: '🥬 Овощи', unit: 'г', pepito: 95 },
+            buckwheat: { name: 'Гречка', dept: '🌾 Бакалея', unit: 'г', pepito: 82 },
+            rice: { name: 'Рис', dept: '🌾 Бакалея', unit: 'г', pepito: 52 },
+            cottage: { name: 'Творог', dept: '🥛 Молочка', unit: 'г', pepito: 255 },
+            eggs: { name: 'Яйца', dept: '🥛 Молочка', unit: 'шт', pepito: 4400 },
+            flour: { name: 'Мука', dept: '🌾 Бакалея', unit: 'г', pepito: 50 }
+        };
+
+        const CONTAINERS = {
+            box750: { name: 'Контейнер 750 мл', price: 3500 },
+            box500: { name: 'Контейнер 500 мл', price: 3000 },
+            box400: { name: 'Контейнер 400 мл', price: 2500 },
+            sauce50: { name: 'Соусник 50 мл', price: 1000 }
+        };
+
+        const DISTRICTS = {
+            ubud: { label: 'Убуд / Мас', delivery: 150000 },
+            sanur: { label: 'Санур', delivery: 180000 },
+            canggu: { label: 'Чангу / Семиньяк', delivery: 200000 },
+            bukit: { label: 'Улувату / Букит', delivery: 250000 }
+        };
+
+        const DISHES = [
+            { id: 'borsch_beef', category: 'soups', name: 'Борщ на говядине', tagBadge: 'СУП', weight: 350, kcal: 245, p: 17, f: 11, c: 18, effort: 1.15, pantryPct: 0.07, img: 'https://images.pexels.com/photos/15389366/pexels-photo-15389366.jpeg?auto=compress&cs=tinysrgb&w=400', desc: 'Насыщенный домашний борщ со свёклой, капустой, морковью и зеленью.', recipe: [{ id: 'beef', qty: 120 }, { id: 'beet', qty: 90 }, { id: 'cabbage', qty: 80 }, { id: 'potato', qty: 70 }, { id: 'carrot', qty: 40 }], containers: [{ type: 'box500', qty: 1 }, { type: 'sauce50', qty: 1 }] },
+            { id: 'buckwheat_chicken', category: 'mains', name: 'Гречка с курицей', tagBadge: 'ОСНОВНОЕ', weight: 330, kcal: 395, p: 42, f: 9, c: 36, effort: 1.0, pantryPct: 0.05, img: 'https://images.pexels.com/photos/36194799/pexels-photo-36194799.jpeg?auto=compress&cs=tinysrgb&w=400', desc: 'Рассыпчатая гречка ядрица с нежным куриным филе.', recipe: [{ id: 'chicken', qty: 170 }, { id: 'buckwheat', qty: 95 }], containers: [{ type: 'box750', qty: 1 }] },
+            { id: 'sweetpot_salmon', category: 'mains', name: 'Батат с красной рыбой', tagBadge: 'ПП ХИТ', weight: 330, kcal: 465, p: 32, f: 22, c: 33, effort: 1.15, pantryPct: 0.06, img: 'https://images.pexels.com/photos/29149763/pexels-photo-29149763.jpeg?auto=compress&cs=tinysrgb&w=400', desc: 'Запечённый балийский батат и филе лосося.', recipe: [{ id: 'salmon', qty: 160 }, { id: 'sweetpot', qty: 190 }], containers: [{ type: 'box750', qty: 1 }] },
+            { id: 'rice_prawns', category: 'mains', name: 'Рис с креветками', tagBadge: 'ЛЁГКОЕ', weight: 320, kcal: 370, p: 32, f: 6, c: 46, effort: 1.05, pantryPct: 0.06, img: 'https://images.pexels.com/photos/38431250/pexels-photo-38431250.jpeg?auto=compress&cs=tinysrgb&w=400', desc: 'Отварной рис с тигровыми креветками.', recipe: [{ id: 'prawns', qty: 145 }, { id: 'rice', qty: 105 }], containers: [{ type: 'box750', qty: 1 }] },
+            { id: 'syrniki', category: 'breakfast', name: 'Творожные сырники', tagBadge: 'ЗАВТРАК', weight: 220, kcal: 360, p: 25, f: 13, c: 35, effort: 1.15, pantryPct: 0.06, img: 'https://images.pexels.com/photos/36612299/pexels-photo-36612299.jpeg?auto=compress&cs=tinysrgb&w=400', desc: 'Нежные сырники из фермерского творога.', recipe: [{ id: 'cottage', qty: 175 }, { id: 'eggs', qty: 0.7 }, { id: 'flour', qty: 25 }], containers: [{ type: 'box400', qty: 1 }, { type: 'sauce50', qty: 1 }] }
+        ];
+
+        let state = { days: 3, persons: 2, district: 'ubud', dietMode: false, cart: {}, boughtIngredients: {} };
+
+        function formatIDR(num) { return Math.round(num).toLocaleString('ru-RU') + ' IDR'; }
+
+        function getDishUnitStats(dish) {
+            let groceries = 0;
+            dish.recipe.forEach(item => {
+                const ing = INGREDIENTS[item.id];
+                if (ing) groceries += item.qty * ing.pepito;
+            });
+            const pct = state.dietMode ? Math.max(0.02, dish.pantryPct * 0.5) : dish.pantryPct;
+            return { groceries, pantryCost: groceries * pct, kcal: dish.kcal };
+        }
+
+        function calculateOrder() {
+            const d = state.days;
+            const p = state.persons;
+            let totalGroceries = 0, totalPantry = 0, totalEffort = 0, totalServings = 0;
+            let totalKcalAll = 0, totalPAll = 0, totalFAll = 0, totalCAll = 0;
+            const containerCounts = { box750: 0, box500: 0, box400: 0, sauce50: 0 };
+            const ingredientTotals = {};
+            const itemsDetail = [];
+
+            Object.entries(state.cart).forEach(([dishId, cfg]) => {
+                if (!cfg || !cfg.selected) return;
+                const dish = DISHES.find(x => x.id === dishId);
+                if (!dish) return;
+                const dishDays = Math.min(d, Math.max(1, cfg.days || 1));
+                const servings = dishDays * p;
+                totalServings += servings;
+                const stats = getDishUnitStats(dish);
+                totalGroceries += stats.groceries * servings;
+                totalPantry += stats.pantryCost * servings;
+                totalEffort += dish.effort * dishDays * (0.75 + 0.25 * p);
+                totalKcalAll += stats.kcal * servings;
+                totalPAll += dish.p * servings;
+                totalFAll += dish.f * servings;
+                totalCAll += dish.c * servings;
+                dish.recipe.forEach(r => { ingredientTotals[r.id] = (ingredientTotals[r.id] || 0) + r.qty * servings; });
+                dish.containers.forEach(c => { containerCounts[c.type] = (containerCounts[c.type] || 0) + c.qty * servings; });
+                itemsDetail.push({ dish, cfg, dishDays, servings, unitStats: stats, lineGroceries: stats.groceries * servings });
+            });
+
+            let containersCost = 0, containersTotalCount = 0;
+            Object.entries(containerCounts).forEach(([type, cnt]) => {
+                containersTotalCount += cnt;
+                containersCost += cnt * CONTAINERS[type].price;
+            });
+
+            const chefFee = itemsDetail.length > 0 ? Math.max(1000000, Math.round((1000000 + Math.max(0, totalEffort - 11.5) * 65000) / 10000) * 10000) : 0;
+            const logisticsTotal = itemsDetail.length > 0 ? (350000 + DISTRICTS[state.district].delivery) : 0;
+            const grandTotal = totalGroceries + totalPantry + containersCost + chefFee + logisticsTotal;
+
+            return {
+                effectiveDays: d, effectivePersons: p, itemsDetail, totalServings,
+                totalGroceries, totalPantry, containerCounts, containersTotalCount, containersCost,
+                chefFee, logisticsTotal, grandTotal, ingredientTotals,
+                avgDailyKcal: itemsDetail.length ? Math.round(totalKcalAll / (d * p)) : 0,
+                avgDailyP: itemsDetail.length ? Math.round(totalPAll / (d * p)) : 0,
+                avgDailyF: itemsDetail.length ? Math.round(totalFAll / (d * p)) : 0,
+                avgDailyC: itemsDetail.length ? Math.round(totalCAll / (d * p)) : 0
+            };
+        }
+
+        function renderControls() {
+            document.getElementById('days-selector').innerHTML = [2, 3, 4, 5, 7].map(d => {
+                const active = state.days === d;
+                return `<button type="button" onclick="setDays(${d})" class="flex-1 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${active ? 'bg-[#2b231b] text-[#f9f3e8]' : 'bg-[#fffdf9] text-[#5c5043] border border-[#b08346]/25'}">${d} дн</button>`;
+            }).join('');
+            document.getElementById('days-hint').textContent = `${state.days} дн.`;
+            document.getElementById('persons-display').textContent = state.persons;
+            document.getElementById('btn-reset-all').classList.toggle('hidden', !Object.values(state.cart).some(c => c && c.selected));
+        }
+
+        function renderMenu() {
+            document.getElementById('menu-grid').innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                    ${DISHES.map(dish => {
+                        const inCart = state.cart[dish.id] && state.cart[dish.id].selected;
+                        const cfg = state.cart[dish.id] || { days: Math.min(2, state.days), storage: 'fresh' };
+                        const stats = getDishUnitStats(dish);
+                        return `
+                        <article class="luxury-dish-card ${inCart ? 'in-cart' : ''} rounded-3xl p-4 flex flex-col justify-between gap-3">
+                            <div class="flex items-start gap-3.5">
+                                <div class="chef-poster-frame">
+                                    <img src="${dish.img}" alt="${dish.name}" class="chef-poster-img">
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <span class="font-editorial text-[9px] font-bold uppercase tracking-[0.14em] text-[#8d5f25]">${dish.tagBadge}</span>
+                                    <h3 class="font-luxury text-xl font-bold text-[#231d17] leading-snug">${dish.name}</h3>
+                                    <p class="text-[11px] text-[#64584b] mt-1">${dish.desc}</p>
+                                    <div class="mt-2 text-[11px] text-[#726658]">${dish.weight} г • <b>${stats.kcal} ккал</b> (Б:${dish.p} Ж:${dish.f} У:${dish.c})</div>
+                                </div>
+                            </div>
+                            <div class="pt-2.5 border-t border-[#b08346]/18 flex items-center justify-between gap-2">
+                                <span class="font-luxury text-xl font-bold text-[#231d17]">${formatIDR(stats.groceries)}</span>
+                                ${inCart ? `
+                                    <div class="flex items-center gap-1.5 bg-[#f1e7d7] p-1 rounded-xl border border-[#b08346]/35">
+                                        <button type="button" onclick="changeDishDays('${dish.id}', -1)" class="w-7 h-7 rounded-lg bg-[#fffdf9] font-bold cursor-pointer">−</button>
+                                        <span class="text-xs font-extrabold px-1.5">${cfg.days} дн</span>
+                                        <button type="button" onclick="changeDishDays('${dish.id}', 1)" class="w-7 h-7 rounded-lg bg-[#fffdf9] font-bold cursor-pointer">+</button>
+                                    </div>
+                                ` : `
+                                    <button type="button" onclick="toggleDishInCart('${dish.id}')" class="px-4 py-2 rounded-xl bg-[#2b231b] text-[#f9f3e8] text-xs font-bold cursor-pointer">+ В корзину</button>
+                                `}
+                            </div>
+                        </article>`;
+                    }).join('')}
+                </div>`;
+        }
+
+        function renderCart(calc) {
+            document.getElementById('nav-cart-badge').textContent = calc.totalServings;
+            const emptyEl = document.getElementById('cart-empty-state');
+            const contentEl = document.getElementById('cart-content');
+            if (calc.itemsDetail.length === 0) {
+                emptyEl.classList.remove('hidden'); contentEl.classList.add('hidden'); return;
+            }
+            emptyEl.classList.add('hidden'); contentEl.classList.remove('hidden');
+
+            document.getElementById('prep-badge-containers').textContent = `🥡 ${calc.containersTotalCount} шт. упаковки`;
+            document.getElementById('prep-badge-macros').textContent = `${calc.avgDailyKcal} ккал/день`;
+
+            document.getElementById('meal-prep-visual-grid').innerHTML = calc.itemsDetail.map(it => `
+                <div class="meal-prep-box">
+                    <div class="meal-prep-inner aspect-square">
+                        <img src="${it.dish.img}" alt="${it.dish.name}" class="topdown-plate-crop">
+                        <div class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-[#fcf8f1] text-[#231d17] text-[10px] font-extrabold">×${it.servings} порц.</div>
+                    </div>
+                    <div class="px-1.5 pt-2 pb-1 text-xs font-bold text-[#231d17]">${it.dish.name}</div>
+                </div>
+            `).join('');
+
+            document.getElementById('cart-servings-summary').textContent = `${calc.totalServings} порций`;
+            document.getElementById('cart-items-list').innerHTML = calc.itemsDetail.map(it => `
+                <div class="py-2.5 flex items-center justify-between gap-2 text-xs">
+                    <div><b>${it.dish.name}</b> — ${it.servings} порц. (${formatIDR(it.lineGroceries)})</div>
+                    <button type="button" onclick="changeDishDays('${it.dish.id}', -1)" class="px-2 py-1 rounded bg-[#f1e7d7] font-bold cursor-pointer">−</button>
+                </div>
+            `).join('');
+
+            document.getElementById('sum-groceries').textContent = formatIDR(calc.totalGroceries);
+            document.getElementById('sum-pantry').textContent = formatIDR(calc.totalPantry);
+            document.getElementById('sum-containers-count').textContent = calc.containersTotalCount;
+            document.getElementById('sum-containers').textContent = formatIDR(calc.containersCost);
+            document.getElementById('sum-chef-fee').textContent = formatIDR(calc.chefFee);
+            document.getElementById('sum-logistics').textContent = formatIDR(calc.logisticsTotal);
+            document.getElementById('sum-grand-total').textContent = formatIDR(calc.grandTotal);
+        }
+
+        function renderChefView(calc) {
+            document.getElementById('chef-format').textContent = `${calc.effectiveDays} дн • ${calc.effectivePersons} перс (${calc.totalServings} порц.)`;
+            document.getElementById('chef-dishes-list').innerHTML = calc.itemsDetail.map(it =>
+                `<div>• <b>${it.dish.name}</b> — ${it.servings} порц. (${formatIDR(it.lineGroceries)})</div>`
+            ).join('') || '<div>Выберите блюда во вкладке «Меню».</div>';
+
+            document.getElementById('chef-shopping-list').innerHTML = Object.entries(calc.ingredientTotals).map(([id, qty]) => {
+                const ing = INGREDIENTS[id];
+                if (!ing) return '';
+                return `<div class="text-xs">• ${ing.name}: <b>${Math.round(qty)} ${ing.unit}</b> (${formatIDR(qty * ing.pepito)})</div>`;
+            }).join('');
+        }
+
+        function updateAll() {
+            const calc = calculateOrder();
+            renderControls();
+            renderMenu();
+            renderCart(calc);
+            renderChefView(calc);
+            document.getElementById('kbju-kcal').textContent = calc.avgDailyKcal;
+            document.getElementById('kbju-protein').textContent = `${calc.avgDailyP} г`;
+            document.getElementById('kbju-fat').textContent = `${calc.avgDailyF} г`;
+            document.getElementById('kbju-carbs').textContent = `${calc.avgDailyC} г`;
+            document.getElementById('bar-summary').textContent = calc.itemsDetail.length ? `${calc.effectiveDays} дн • ${calc.effectivePersons} перс (${calc.totalServings} порц.)` : 'Корзина пуста';
+            document.getElementById('bar-total').textContent = formatIDR(calc.grandTotal);
+        }
+
+        function switchView(v) {
+            ['client', 'cart', 'chef'].forEach(name => {
+                document.getElementById(`view-${name}`).classList.toggle('hidden', name !== v);
+                const btn = document.getElementById(`nav-${name}`);
+                btn.className = name === v
+                    ? 'px-3 py-1.5 rounded-lg bg-[#2b231b] text-[#f9f3e8] font-bold shadow-sm cursor-pointer'
+                    : 'px-3 py-1.5 rounded-lg text-[#5c5043] hover:text-[#231d17] cursor-pointer';
+            });
+            document.getElementById('bottom-bar').classList.toggle('hidden', v !== 'client');
+        }
+
+        function setDays(d) { state.days = d; updateAll(); }
+        function changePersons(delta) { state.persons = Math.max(1, Math.min(10, state.persons + delta)); updateAll(); }
+        function setDistrict(dist) { state.district = dist; updateAll(); }
+        function toggleDietMode(ch) { state.dietMode = ch; updateAll(); }
+        function toggleDishInCart(id) {
+            state.cart[id] = { selected: true, days: Math.min(2, state.days), storage: 'fresh' };
+            updateAll();
+            showToast('Добавлено в корзину ✅');
+        }
+        function changeDishDays(id, delta) {
+            const cfg = state.cart[id];
+            if (!cfg) return;
+            const next = cfg.days + delta;
+            if (next <= 0) delete state.cart[id];
+            else cfg.days = Math.min(state.days, next);
+            updateAll();
+        }
+        function resetAll() { state.cart = {}; updateAll(); }
+        function copyChefOrderText() {
+            const calc = calculateOrder();
+            const txt = `Заказ Магия вкуса: ${calc.totalServings} порц., Итого: ${formatIDR(calc.grandTotal)}`;
+            const ta = document.createElement('textarea');
+            ta.value = txt;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('Скопировано 📋');
+        }
+        function submitOrder() {
+            const calc = calculateOrder();
+            if (!calc.itemsDetail.length) { showToast('Сначала выберите блюда'); return; }
+            if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData) {
+                try {
+                    window.Telegram.WebApp.sendData(JSON.stringify({
+                        days: calc.effectiveDays,
+                        persons: calc.effectivePersons,
+                        district: DISTRICTS[state.district].label,
+                        total_servings: calc.totalServings,
+                        grand_total: Math.round(calc.grandTotal)
+                    }));
+                } catch (e) {}
+            }
+            showToast(`Заказ сформирован (${formatIDR(calc.grandTotal)}) — отправлено в @${BOT_USERNAME} ✨`);
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+        }
+
+        window.onload = function () {
+            document.getElementById('delivery-date').value = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+            updateAll();
+        };
+    </script>
+</body>
+</html>
