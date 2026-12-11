@@ -183,17 +183,14 @@
                 </div>
             </div>
 
-            <!-- Навигация (вкладка Админ скрыта для всех клиентов и открывается только через /admin) -->
-            <nav class="flex items-center bg-[#ebe0d0] p-1 rounded-xl border border-[#b08346]/25 text-xs font-medium">
+            <!-- Навигация (только Меню и Корзина для клиентов; Админ появляется исключительно при ?role=admin) -->
+            <nav id="main-nav" class="flex items-center bg-[#ebe0d0] p-1 rounded-xl border border-[#b08346]/25 text-xs font-medium">
                 <button type="button" id="nav-client" onclick="switchView('client')" class="px-3.5 py-1.5 rounded-lg transition-all bg-[#2b231b] text-[#f9f3e8] font-bold shadow-sm cursor-pointer">
                     🍽️ Меню
                 </button>
                 <button type="button" id="nav-cart" onclick="switchView('cart')" class="px-3.5 py-1.5 rounded-lg transition-all text-[#5c5043] hover:text-[#231d17] flex items-center gap-1.5 cursor-pointer">
                     🥡 Корзина
                     <span id="nav-cart-badge" class="px-1.5 py-0.2 rounded-full bg-[#9e6f34]/20 text-[#7d521d] text-[10px] font-bold">0</span>
-                </button>
-                <button type="button" id="nav-chef" onclick="switchView('chef')" class="hidden px-3 py-1.5 rounded-lg transition-all text-[#5c5043] hover:text-[#231d17] cursor-pointer">
-                    👨‍🍳 Админ / Повар
                 </button>
             </nav>
         </div>
@@ -210,14 +207,11 @@
                     <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#9e6f34]/10 text-[#7d521d] border border-[#9e6f34]/25">
                         Мин. работа повара: 1 000 000 IDR
                     </span>
-                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-700/12 text-emerald-800 border border-emerald-700/25">
-                        🎁 От 3,5 млн IDR: закупка продуктов бесплатно (0 IDR)
+                    <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold px-3 py-1 rounded-full bg-gradient-to-r from-[#3a2d20] to-[#231b13] text-[#efd5a5] border border-[#c39352]/65 shadow-xs">
+                        <span>✦</span> При заказе от 3,5 млн IDR — скидка 500к IDR на закупку
                     </span>
                 </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" id="btn-photo-mapper" onclick="openPhotoMapperModal()" class="hidden text-xs font-semibold px-3 py-1.5 rounded-xl bg-[#fcf8f1] text-[#8d5f25] hover:bg-[#f3eadb] border border-[#9e6f34]/40 transition cursor-pointer">
-                        📷 Фото (Админ)
-                    </button>
+                <div id="config-actions-bar" class="flex flex-wrap items-center gap-2">
                     <button type="button" id="btn-reset-all" onclick="resetAll()" class="hidden text-xs font-semibold px-3 py-1.5 rounded-xl bg-rose-50 text-rose-800 hover:bg-rose-100 border border-rose-200 transition cursor-pointer">
                         ✕ Сбросить
                     </button>
@@ -505,19 +499,19 @@
                                         <span id="sum-logistics" class="font-bold text-emerald-800">0 IDR</span>
                                     </div>
                                     <div id="sum-logistics-detail" class="text-[11px] text-[#726658] mt-0.5">—</div>
-                                    <div id="sum-promo-banner" class="mt-1.5 text-[11px] font-semibold text-[#8d5f25] bg-[#fffdf9] px-2.5 py-1.5 rounded-lg border border-[#b08346]/25">
-                                        🎁 При заказе от 3 500 000 IDR — закупка продуктов бесплатно (0 IDR)
+                                    <div id="sum-promo-banner" class="mt-2 text-[11px] font-bold text-[#efd5a5] bg-gradient-to-r from-[#35291d] to-[#231b13] px-3 py-2 rounded-xl border border-[#c39352]/55 shadow-xs">
+                                        ✦ При заказе от 3,5 млн IDR — скидка 500к IDR на закупку продуктов
                                     </div>
                                 </div>
 
                                 <!-- Блок детализации выгоды в корзине перед итогом -->
-                                <div id="sum-discount-card" class="hidden p-3 rounded-xl bg-emerald-500/12 border border-emerald-600/35 text-xs text-emerald-950 space-y-1">
-                                    <div class="flex items-center justify-between font-bold text-emerald-900">
-                                        <span>🎁 Выгода по акции от 3,5 млн IDR:</span>
-                                        <span id="sum-discount-total" class="text-sm font-extrabold text-emerald-800">−0 IDR</span>
+                                <div id="sum-discount-card" class="hidden p-3.5 rounded-xl bg-gradient-to-r from-[#3a2c1e] to-[#261d14] border border-[#c39352]/65 text-xs text-[#f9f3e8] space-y-1 shadow-xs">
+                                    <div class="flex items-center justify-between font-bold text-[#efd5a5]">
+                                        <span>✦ Ваша скидка по акции (от 3,5 млн IDR):</span>
+                                        <span id="sum-discount-total" class="text-sm font-extrabold text-[#efd5a5]">−500 000 IDR</span>
                                     </div>
-                                    <div id="sum-discount-detail" class="text-[11px] text-emerald-900/90">
-                                        Бесплатная закупка продуктов (−0 IDR)
+                                    <div id="sum-discount-detail" class="text-[11px] text-[#d8c7af]">
+                                        Скидка 500к IDR на закупку продуктов
                                     </div>
                                 </div>
 
@@ -699,13 +693,13 @@
                     </div>
 
                     <!-- Детализация скидки прямо в чеке перед итоговой суммой -->
-                    <div id="pdf-discount-box" class="hidden mt-3.5 p-3.5 rounded-xl bg-emerald-500/12 border border-emerald-600/35 text-xs text-emerald-950 space-y-1">
-                        <div class="flex items-center justify-between font-bold text-emerald-900">
-                            <span>🎁 Скидка по акции (от 3,5 млн IDR):</span>
-                            <span id="pdf-discount-amount" class="text-sm font-extrabold text-emerald-800">−0 IDR</span>
+                    <div id="pdf-discount-box" class="hidden mt-3.5 p-3.5 rounded-xl bg-[#f3eadb] border border-[#9e6f34]/50 text-xs text-[#231d17] space-y-1">
+                        <div class="flex items-center justify-between font-bold text-[#8d5f25]">
+                            <span>✦ Скидка по акции (от 3,5 млн IDR):</span>
+                            <span id="pdf-discount-amount" class="text-sm font-extrabold text-[#8d5f25]">−500 000 IDR</span>
                         </div>
-                        <div id="pdf-discount-details" class="text-[11px] text-emerald-900/90 leading-snug">
-                            Закупка продуктов бесплатно (−0 IDR)
+                        <div id="pdf-discount-details" class="text-[11px] text-[#5c5043] leading-snug">
+                            Скидка 500к IDR на закупку продуктов
                         </div>
                     </div>
 
@@ -1561,10 +1555,11 @@
 
                 if (subtotalBeforePromo >= PROMO_THRESHOLD) {
                     promoApplied = true;
-                    shoppingDiscount = shoppingService;
+                    shoppingDiscount = 500000;
                     totalDiscount = shoppingDiscount;
-                    logisticsTotal = districtObj.delivery;
-                    logisticsDetail = `🎁 Акция от 3,5 млн: закупка 0 IDR (вместо ${formatShortIDR(shoppingService)}) + доставка (${districtObj.label}) ${formatShortIDR(districtObj.delivery)}`;
+                    const discountedShopping = Math.max(0, shoppingService - shoppingDiscount);
+                    logisticsTotal = discountedShopping + districtObj.delivery;
+                    logisticsDetail = `✦ Акция от 3,5 млн: скидка 500к IDR на закупку + доставка (${districtObj.label}) ${formatShortIDR(districtObj.delivery)}`;
                 } else {
                     logisticsTotal = fullLogistics;
                     logisticsDetail = `Закупка ${formatShortIDR(shoppingService)} + доставка (${districtObj.label}) ${formatShortIDR(districtObj.delivery)}`;
@@ -1887,17 +1882,17 @@
             const discountCard = document.getElementById('sum-discount-card');
             if (promoBanner) {
                 if (calc.promoApplied) {
-                    promoBanner.className = 'mt-1.5 text-[11px] font-bold text-emerald-900 bg-emerald-500/15 px-2.5 py-1.5 rounded-lg border border-emerald-600/30';
-                    promoBanner.textContent = '🎉 Акция активирована! Закупка продуктов бесплатно (0 IDR).';
+                    promoBanner.className = 'mt-2 text-[11px] font-bold text-[#efd5a5] bg-gradient-to-r from-[#3a2c1e] to-[#231b13] px-3 py-2 rounded-xl border border-[#c39352]/75 shadow-xs';
+                    promoBanner.textContent = '✦ Акция активирована! Применена скидка 500к IDR на закупку продуктов.';
                     if (discountCard) {
                         discountCard.classList.remove('hidden');
                         document.getElementById('sum-discount-total').textContent = `−${formatIDR(calc.totalDiscount)}`;
                         document.getElementById('sum-discount-detail').textContent =
-                            `Бесплатная закупка продуктов (−${formatIDR(calc.shoppingDiscount)})`;
+                            `Скидка 500к IDR на закупку продуктов`;
                     }
                 } else {
-                    promoBanner.className = 'mt-1.5 text-[11px] font-semibold text-[#8d5f25] bg-[#fffdf9] px-2.5 py-1.5 rounded-lg border border-[#b08346]/25';
-                    promoBanner.textContent = `🎁 До бесплатной закупки продуктов осталось добавить на ${formatIDR(calc.promoRemaining)}`;
+                    promoBanner.className = 'mt-2 text-[11px] font-semibold text-[#f7ecd7] bg-gradient-to-r from-[#35291d] to-[#231b13] px-3 py-2 rounded-xl border border-[#c39352]/45';
+                    promoBanner.textContent = `✦ До скидки 500к IDR на закупку осталось добавить на ${formatIDR(calc.promoRemaining)}`;
                     if (discountCard) discountCard.classList.add('hidden');
                 }
             }
@@ -2044,7 +2039,8 @@
             if (viewName === 'chef' && !IS_ADMIN) {
                 viewName = 'client';
             }
-            ['client', 'cart', 'chef'].forEach(v => {
+            const views = IS_ADMIN ? ['client', 'cart', 'chef'] : ['client', 'cart'];
+            views.forEach(v => {
                 const el = document.getElementById(`view-${v}`);
                 const btn = document.getElementById(`nav-${v}`);
                 if (!el || !btn) return;
@@ -2270,7 +2266,7 @@
                 pdfDiscountBox.classList.remove('hidden');
                 document.getElementById('pdf-discount-amount').textContent = `−${formatIDR(calc.totalDiscount)}`;
                 document.getElementById('pdf-discount-details').textContent =
-                    `Закупка продуктов бесплатно (−${formatIDR(calc.shoppingDiscount)})`;
+                    `Скидка 500к IDR на закупку продуктов`;
             } else if (pdfDiscountBox) {
                 pdfDiscountBox.classList.add('hidden');
             }
@@ -2292,7 +2288,6 @@
                 total_f: sumF,
                 total_c: sumC,
                 discount_total: Math.round(calc.totalDiscount),
-                shopping_discount: Math.round(calc.shoppingDiscount),
                 grand_total: Math.round(calc.grandTotal),
                 dishes: calc.itemsDetail.map(it => ({
                     id: it.dish.id,
@@ -2517,8 +2512,26 @@
             if (dateInput) dateInput.value = tomorrow;
 
             if (IS_ADMIN) {
-                document.getElementById('nav-chef')?.classList.remove('hidden');
-                document.getElementById('btn-photo-mapper')?.classList.remove('hidden');
+                const nav = document.getElementById('main-nav');
+                if (nav && !document.getElementById('nav-chef')) {
+                    const chefBtn = document.createElement('button');
+                    chefBtn.type = 'button';
+                    chefBtn.id = 'nav-chef';
+                    chefBtn.onclick = () => switchView('chef');
+                    chefBtn.className = 'px-3 py-1.5 rounded-lg transition-all text-[#5c5043] hover:text-[#231d17] cursor-pointer';
+                    chefBtn.textContent = '👨‍🍳 Админ / Повар';
+                    nav.appendChild(chefBtn);
+                }
+                const actionsBar = document.getElementById('config-actions-bar');
+                if (actionsBar && !document.getElementById('btn-photo-mapper')) {
+                    const photoBtn = document.createElement('button');
+                    photoBtn.type = 'button';
+                    photoBtn.id = 'btn-photo-mapper';
+                    photoBtn.onclick = openPhotoMapperModal;
+                    photoBtn.className = 'text-xs font-semibold px-3 py-1.5 rounded-xl bg-[#fcf8f1] text-[#8d5f25] hover:bg-[#f3eadb] border border-[#9e6f34]/40 transition cursor-pointer';
+                    photoBtn.textContent = '📷 Фото (Админ)';
+                    actionsBar.prepend(photoBtn);
+                }
 
                 // Если открыто из карточки заказа в Telegram — загружаем именно этот заказ в лист закупки
                 if (INCOMING_ADMIN_ORDER && Array.isArray(INCOMING_ADMIN_ORDER.dishes)) {
