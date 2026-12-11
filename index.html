@@ -210,6 +210,9 @@
                     <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#9e6f34]/10 text-[#7d521d] border border-[#9e6f34]/25">
                         Мин. работа повара: 1 000 000 IDR
                     </span>
+                    <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-700/12 text-emerald-800 border border-emerald-700/25">
+                        🎁 От 3,5 млн IDR: закупка 0 IDR и доставка −50%
+                    </span>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
                     <button type="button" id="btn-photo-mapper" onclick="openPhotoMapperModal()" class="hidden text-xs font-semibold px-3 py-1.5 rounded-xl bg-[#fcf8f1] text-[#8d5f25] hover:bg-[#f3eadb] border border-[#9e6f34]/40 transition cursor-pointer">
@@ -510,6 +513,9 @@
                                         <span id="sum-logistics" class="font-bold text-emerald-800">0 IDR</span>
                                     </div>
                                     <div id="sum-logistics-detail" class="text-[11px] text-[#726658] mt-0.5">—</div>
+                                    <div id="sum-promo-banner" class="mt-1.5 text-[11px] font-semibold text-[#8d5f25] bg-[#fffdf9] px-2.5 py-1.5 rounded-lg border border-[#b08346]/25">
+                                        🎁 При заказе от 3 500 000 IDR — закупка бесплатно и доставка −50%
+                                    </div>
                                 </div>
 
                                 <div class="p-3.5 rounded-2xl bg-[#2b231b] text-[#f9f3e8] border border-[#c39352]/45 shadow-sm">
@@ -1468,15 +1474,32 @@
             const districtObj = DISTRICTS[state.district];
             let logisticsTotal = 0;
             let logisticsDetail = 'Убуд / Мас';
+            let promoApplied = false;
+            const PROMO_THRESHOLD = 3500000;
+
             if (itemsDetail.length > 0) {
                 const shoppingService = totalEffort <= 11.5
                     ? 350000
                     : 350000 + Math.round((totalEffort - 11.5) * 15000 / 10000) * 10000;
-                logisticsTotal = shoppingService + districtObj.delivery;
-                logisticsDetail = `Закупка ${formatShortIDR(shoppingService)} + доставка (${districtObj.label}) ${formatShortIDR(districtObj.delivery)}`;
+                const fullLogistics = shoppingService + districtObj.delivery;
+                const subtotalBeforePromo = totalGroceries + totalPantry + containersCost + chefFee + fullLogistics;
+
+                if (subtotalBeforePromo >= PROMO_THRESHOLD) {
+                    promoApplied = true;
+                    const discountedDelivery = Math.round(districtObj.delivery * 0.5);
+                    logisticsTotal = discountedDelivery;
+                    logisticsDetail = `🎁 Акция от 3,5 млн: закупка 0 IDR (вместо ${formatShortIDR(shoppingService)}) + доставка −50% (${formatShortIDR(discountedDelivery)})`;
+                } else {
+                    logisticsTotal = fullLogistics;
+                    logisticsDetail = `Закупка ${formatShortIDR(shoppingService)} + доставка (${districtObj.label}) ${formatShortIDR(districtObj.delivery)}`;
+                }
             }
 
             const grandTotal = totalGroceries + totalPantry + containersCost + chefFee + logisticsTotal;
+            const promoRemaining = itemsDetail.length > 0 && !promoApplied
+                ? Math.max(0, PROMO_THRESHOLD - grandTotal)
+                : PROMO_THRESHOLD;
+
             const avgDailyKcal = itemsDetail.length > 0 ? Math.round(totalKcalAll / (effectiveDays * effectivePersons)) : 0;
             const avgDailyP    = itemsDetail.length > 0 ? Math.round(totalPAll / (effectiveDays * effectivePersons)) : 0;
             const avgDailyF    = itemsDetail.length > 0 ? Math.round(totalFAll / (effectiveDays * effectivePersons)) : 0;
@@ -1486,6 +1509,7 @@
                 effectiveDays, effectivePersons, itemsDetail, totalServings,
                 totalGroceries, totalPantry, containerCounts, containersTotalCount,
                 containersCost, chefFee, chefFormulaNote, logisticsTotal, logisticsDetail,
+                promoApplied, promoRemaining,
                 grandTotal, ingredientTotals, avgDailyKcal, avgDailyP, avgDailyF, avgDailyC
             };
         }
@@ -1758,6 +1782,17 @@
 
             document.getElementById('sum-logistics').textContent = formatIDR(calc.logisticsTotal);
             document.getElementById('sum-logistics-detail').textContent = calc.logisticsDetail;
+
+            const promoBanner = document.getElementById('sum-promo-banner');
+            if (promoBanner) {
+                if (calc.promoApplied) {
+                    promoBanner.className = 'mt-1.5 text-[11px] font-bold text-emerald-900 bg-emerald-500/15 px-2.5 py-1.5 rounded-lg border border-emerald-600/30';
+                    promoBanner.textContent = '🎉 Акция активирована! Закупка продуктов — 0 IDR, доставка — со скидкой 50%.';
+                } else {
+                    promoBanner.className = 'mt-1.5 text-[11px] font-semibold text-[#8d5f25] bg-[#fffdf9] px-2.5 py-1.5 rounded-lg border border-[#b08346]/25';
+                    promoBanner.textContent = `🎁 До бесплатной закупки и доставки −50% осталось добавить на ${formatIDR(calc.promoRemaining)}`;
+                }
+            }
 
             document.getElementById('sum-grand-total').textContent = formatIDR(calc.grandTotal);
             const perPersonDay = calc.grandTotal / (calc.effectiveDays * calc.effectivePersons);
