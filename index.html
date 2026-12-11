@@ -518,6 +518,17 @@
                                     </div>
                                 </div>
 
+                                <!-- Блок детализации выгоды в корзине перед итогом -->
+                                <div id="sum-discount-card" class="hidden p-3 rounded-xl bg-emerald-500/12 border border-emerald-600/35 text-xs text-emerald-950 space-y-1">
+                                    <div class="flex items-center justify-between font-bold text-emerald-900">
+                                        <span>🎁 Выгода по акции от 3,5 млн IDR:</span>
+                                        <span id="sum-discount-total" class="text-sm font-extrabold text-emerald-800">−0 IDR</span>
+                                    </div>
+                                    <div id="sum-discount-detail" class="text-[11px] text-emerald-900/90">
+                                        Закупка 0 IDR + доставка −50%
+                                    </div>
+                                </div>
+
                                 <div class="p-3.5 rounded-2xl bg-[#2b231b] text-[#f9f3e8] border border-[#c39352]/45 shadow-sm">
                                     <div class="flex items-baseline justify-between">
                                         <span class="text-xs font-bold uppercase tracking-wider text-[#efd5a5]">Итого к оплате</span>
@@ -529,11 +540,11 @@
                                     </div>
                                 </div>
 
-                                <button type="button" onclick="submitOrder()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#c39352] to-[#9e6f34] hover:brightness-110 text-[#1d1712] font-extrabold text-sm shadow-lg active:scale-[0.99] transition cursor-pointer">
-                                    ✨ Оформить заказ
+                                <button type="button" onclick="openOrderPreviewModal()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#c39352] to-[#9e6f34] hover:brightness-110 text-[#1d1712] font-extrabold text-sm shadow-lg active:scale-[0.99] transition cursor-pointer">
+                                    📄 Перейти к чеку и отправке заказа
                                 </button>
                                 <p class="text-[11px] text-center text-[#726658]">
-                                    Заказ сразу поступит шеф-повару, а уведомления о готовности и выезде курьера придут вам в этот чат бота.
+                                    На следующем шаге вы проверите итоговый чек со скидкой и нажмёте «Отправить заказ».
                                 </p>
                             </div>
                         </div>
@@ -653,19 +664,19 @@
                 </div>
             </div>
             <button type="button" onclick="switchView('cart')" class="px-5 py-3 rounded-2xl bg-[#2b231b] hover:bg-[#3e3124] text-[#f7ecd7] font-extrabold text-xs sm:text-sm shadow-md border border-[#c39352]/40 active:scale-95 transition flex items-center gap-2 cursor-pointer">
-                <span>🥡 Корзина и заказ</span>
+                <span>🥡 Корзина и контейнеры</span>
                 <span>→</span>
             </button>
         </div>
     </div>
 
-    <!-- МОДАЛКА ДЛЯ КЛИЕНТА ПОСЛЕ ОФОРМЛЕНИЯ ЗАКАЗА (БЕЗ АДМИНСКИХ КНОПОК!) -->
+    <!-- МОДАЛКА ДЛЯ КЛИЕНТА ПЕРЕД ОТПРАВКОЙ ЗАКАЗА (ЧЕК + ДЕТАЛИЗАЦИЯ СКИДКИ + «ОТПРАВИТЬ ЗАКАЗ») -->
     <div id="order-success-modal" class="hidden fixed inset-0 z-50 bg-[#231d17]/75 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto">
         <div class="bg-[#fcf8f1] border border-[#b08346]/40 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl fade-in my-auto">
             <div class="bg-gradient-to-r from-[#2b231b] to-[#3d3023] text-[#f9f3e8] border-b border-[#c39352]/40 px-5 py-3.5 flex items-center justify-between">
                 <div>
-                    <div class="font-editorial text-[10px] font-bold uppercase tracking-[0.22em] text-[#efd5a5]">Заказ отправлен шеф-повару ✦</div>
-                    <h3 class="font-luxury text-2xl font-bold text-white leading-tight mt-0.5">Ваш заказ принят в обработку!</h3>
+                    <div class="font-editorial text-[10px] font-bold uppercase tracking-[0.22em] text-[#efd5a5]">Проверка заказа перед отправкой ✦</div>
+                    <h3 class="font-luxury text-2xl font-bold text-white leading-tight mt-0.5">Ваш персональный бланк заказа</h3>
                 </div>
                 <div class="flex items-center gap-2">
                     <button type="button" onclick="downloadClientOrderPdf(this)" class="px-3.5 py-2 rounded-xl bg-[#c39352] hover:brightness-110 text-[#1d1712] font-extrabold text-xs shadow transition cursor-pointer">
@@ -676,12 +687,6 @@
             </div>
 
             <div class="p-3 sm:p-5 space-y-4 max-h-[82vh] overflow-y-auto bg-[#e9dfd0]">
-                <!-- Информационное сообщение клиенту -->
-                <div class="bg-emerald-50 border border-emerald-300 rounded-2xl p-3.5 text-xs text-emerald-950 leading-relaxed">
-                    <b>✅ Спасибо за заказ!</b> Ваша заявка уже передана шеф-повару «Магии вкуса».
-                    Как только повар подтвердит заказ и начнёт приготовление, <b>бот пришлёт вам уведомление прямо в Telegram</b>, а также сообщит время выезда курьера.
-                </div>
-
                 <!-- ПЕРСОНАЛЬНЫЙ PDF-БЛАНК КЛИЕНТА -->
                 <div id="client-order-pdf-sheet" class="bg-[#fcf8f1] rounded-2xl p-6 sm:p-8 border border-[#b08346]/45 shadow-md text-[#231d17] relative overflow-hidden">
                     <div class="text-center pb-5 border-b border-[#b08346]/30">
@@ -705,8 +710,22 @@
                         </div>
                     </div>
 
+                    <!-- Детализация скидки прямо в чеке перед итоговой суммой -->
+                    <div id="pdf-discount-box" class="hidden mt-3.5 p-3.5 rounded-xl bg-emerald-500/12 border border-emerald-600/35 text-xs text-emerald-950 space-y-1">
+                        <div class="flex items-center justify-between font-bold text-emerald-900">
+                            <span>🎁 Скидка по акции (от 3,5 млн IDR):</span>
+                            <span id="pdf-discount-amount" class="text-sm font-extrabold text-emerald-800">−0 IDR</span>
+                        </div>
+                        <div id="pdf-discount-details" class="text-[11px] text-emerald-900/90 leading-snug">
+                            Закупка продуктов бесплатно (−0 IDR) + скидка 50% на доставку (−0 IDR)
+                        </div>
+                    </div>
+
                     <div class="mt-3.5 p-4 rounded-xl bg-[#2b231b] text-[#f9f3e8] flex flex-wrap items-center justify-between gap-3">
-                        <span id="pdf-finance-breakdown" class="text-xs text-[#d4c6b3] leading-snug">Продукты + упаковка + работа повара и доставка</span>
+                        <div class="space-y-0.5">
+                            <div class="text-[10px] font-editorial font-bold uppercase tracking-wider text-[#efd5a5]">Итого к оплате</div>
+                            <div id="pdf-finance-breakdown" class="text-xs text-[#d4c6b3] leading-snug">Продукты + упаковка + работа повара и доставка</div>
+                        </div>
                         <span id="pdf-grand-total" class="font-luxury text-2xl sm:text-3xl font-bold text-[#efd5a5] leading-none">0 IDR</span>
                     </div>
 
@@ -726,10 +745,10 @@
                     </div>
                 </div>
 
-                <!-- Только клиентские кнопки -->
+                <!-- Кнопки: «Отправить заказ» + «Вернуться в меню» -->
                 <div class="flex flex-col sm:flex-row gap-2.5">
-                    <button type="button" onclick="returnToTelegramChat()" class="flex-1 py-3.5 rounded-xl bg-[#2b231b] text-[#f9f3e8] font-extrabold text-sm hover:bg-[#3d3227] transition cursor-pointer">
-                        ✈️ Вернуться в чат с ботом
+                    <button type="button" onclick="confirmAndSendOrder()" class="flex-1 py-3.5 rounded-xl bg-gradient-to-r from-[#c39352] to-[#9e6f34] hover:brightness-110 text-[#1d1712] font-extrabold text-sm shadow-lg active:scale-[0.99] transition cursor-pointer">
+                        🚀 Отправить заказ
                     </button>
                     <button type="button" onclick="closeSuccessModal(); switchView('client');" class="sm:w-auto px-5 py-3.5 rounded-xl bg-[#fcf8f1] text-[#3a2f24] border border-[#b08346]/35 font-semibold text-sm hover:bg-[#f3eadb] transition cursor-pointer">
                         Вернуться в меню
@@ -1475,6 +1494,9 @@
             let logisticsTotal = 0;
             let logisticsDetail = 'Убуд / Мас';
             let promoApplied = false;
+            let shoppingDiscount = 0;
+            let deliveryDiscount = 0;
+            let totalDiscount = 0;
             const PROMO_THRESHOLD = 3500000;
 
             if (itemsDetail.length > 0) {
@@ -1487,6 +1509,9 @@
                 if (subtotalBeforePromo >= PROMO_THRESHOLD) {
                     promoApplied = true;
                     const discountedDelivery = Math.round(districtObj.delivery * 0.5);
+                    shoppingDiscount = shoppingService;
+                    deliveryDiscount = districtObj.delivery - discountedDelivery;
+                    totalDiscount = shoppingDiscount + deliveryDiscount;
                     logisticsTotal = discountedDelivery;
                     logisticsDetail = `🎁 Акция от 3,5 млн: закупка 0 IDR (вместо ${formatShortIDR(shoppingService)}) + доставка −50% (${formatShortIDR(discountedDelivery)})`;
                 } else {
@@ -1509,7 +1534,7 @@
                 effectiveDays, effectivePersons, itemsDetail, totalServings,
                 totalGroceries, totalPantry, containerCounts, containersTotalCount,
                 containersCost, chefFee, chefFormulaNote, logisticsTotal, logisticsDetail,
-                promoApplied, promoRemaining,
+                promoApplied, promoRemaining, shoppingDiscount, deliveryDiscount, totalDiscount,
                 grandTotal, ingredientTotals, avgDailyKcal, avgDailyP, avgDailyF, avgDailyC
             };
         }
@@ -1784,13 +1809,21 @@
             document.getElementById('sum-logistics-detail').textContent = calc.logisticsDetail;
 
             const promoBanner = document.getElementById('sum-promo-banner');
+            const discountCard = document.getElementById('sum-discount-card');
             if (promoBanner) {
                 if (calc.promoApplied) {
                     promoBanner.className = 'mt-1.5 text-[11px] font-bold text-emerald-900 bg-emerald-500/15 px-2.5 py-1.5 rounded-lg border border-emerald-600/30';
-                    promoBanner.textContent = '🎉 Акция активирована! Закупка продуктов — 0 IDR, доставка — со скидкой 50%.';
+                    promoBanner.textContent = '🎉 Акция активирована! Закупка бесплатно + доставка −50%.';
+                    if (discountCard) {
+                        discountCard.classList.remove('hidden');
+                        document.getElementById('sum-discount-total').textContent = `−${formatIDR(calc.totalDiscount)}`;
+                        document.getElementById('sum-discount-detail').textContent =
+                            `Бесплатная закупка (−${formatIDR(calc.shoppingDiscount)}) + скидка 50% на доставку (−${formatIDR(calc.deliveryDiscount)})`;
+                    }
                 } else {
                     promoBanner.className = 'mt-1.5 text-[11px] font-semibold text-[#8d5f25] bg-[#fffdf9] px-2.5 py-1.5 rounded-lg border border-[#b08346]/25';
                     promoBanner.textContent = `🎁 До бесплатной закупки и доставки −50% осталось добавить на ${formatIDR(calc.promoRemaining)}`;
+                    if (discountCard) discountCard.classList.add('hidden');
                 }
             }
 
@@ -2053,7 +2086,7 @@
         function copyChefOrderText() {
             const calc = calculateOrder();
             const lines = [
-                `🔥 МАГИЯ ВКУСА — ЗАКУПКА (Pepito Market)`,
+                `🔥 МАГИЯ ВКУСА — ЗАКАЗ (Pepito Market)`,
                 `Формат: ${calc.effectiveDays} дн • ${calc.effectivePersons} перс (${calc.totalServings} порц.)`,
                 '',
                 '🍳 БЛЮДА:'
@@ -2067,6 +2100,9 @@
                 if (!ing) return;
                 lines.push(`• ${ing.name}: ${Math.round(qty)} ${ing.unit} (~${formatIDR(qty * ing.pepito)})`);
             });
+            if (calc.promoApplied) {
+                lines.push('', `🎁 СКИДКА ПО АКЦИИ: −${formatIDR(calc.totalDiscount)} (закупка 0 IDR + доставка −50%)`);
+            }
             lines.push('', `💰 ИТОГО: ${formatIDR(calc.grandTotal)}`);
 
             const ta = document.createElement('textarea');
@@ -2075,10 +2111,10 @@
             ta.select();
             document.execCommand('copy');
             document.body.removeChild(ta);
-            showToast('Список закупки скопирован 📋');
+            showToast('Список закупки скопирован в буфер обмена 📋');
         }
 
-        function submitOrder() {
+        function openOrderPreviewModal() {
             const calc = calculateOrder();
             if (calc.itemsDetail.length === 0) {
                 showToast('Сначала добавьте блюда в корзину');
@@ -2129,12 +2165,38 @@
             document.getElementById('pdf-kbju-total-line').textContent =
                 `Всего по заказу: ${sumKcal.toLocaleString('ru-RU')} ккал • Б ${sumP}г • Ж ${sumF}г • У ${sumC}г`;
 
+            const pdfDiscountBox = document.getElementById('pdf-discount-box');
+            if (calc.promoApplied && pdfDiscountBox) {
+                pdfDiscountBox.classList.remove('hidden');
+                document.getElementById('pdf-discount-amount').textContent = `−${formatIDR(calc.totalDiscount)}`;
+                document.getElementById('pdf-discount-details').textContent =
+                    `Закупка продуктов бесплатно (−${formatIDR(calc.shoppingDiscount)}) + скидка 50% на доставку (−${formatIDR(calc.deliveryDiscount)})`;
+            } else if (pdfDiscountBox) {
+                pdfDiscountBox.classList.add('hidden');
+            }
+
             document.getElementById('pdf-finance-breakdown').textContent =
                 `Продукты ${formatShortIDR(calc.totalGroceries)} + бакалея ${formatShortIDR(calc.totalPantry)} + тара ${formatShortIDR(calc.containersCost)} + работа и доставка ${formatShortIDR(calc.chefFee + calc.logisticsTotal)}`;
             document.getElementById('pdf-grand-total').textContent = formatIDR(calc.grandTotal);
 
-            // Передача данных заказа Telegram-боту
-            const payload = JSON.stringify({
+            document.getElementById('order-success-modal').classList.remove('hidden');
+        }
+
+        function confirmAndSendOrder() {
+            const calc = calculateOrder();
+            if (calc.itemsDetail.length === 0) return;
+
+            const dateVal = document.getElementById('delivery-date')?.value || 'Ближайший день';
+            const slotVal = document.getElementById('delivery-slot')?.value || '';
+            let sumKcal = 0, sumP = 0, sumF = 0, sumC = 0;
+            calc.itemsDetail.forEach(it => {
+                sumKcal += it.unitStats.kcal * it.servings;
+                sumP += it.dish.p * it.servings;
+                sumF += it.dish.f * it.servings;
+                sumC += it.dish.c * it.servings;
+            });
+
+            const orderObj = {
                 days: calc.effectiveDays,
                 persons: calc.effectivePersons,
                 district: DISTRICTS[state.district].label,
@@ -2146,6 +2208,9 @@
                 total_p: sumP,
                 total_f: sumF,
                 total_c: sumC,
+                discount_total: Math.round(calc.totalDiscount),
+                shopping_discount: Math.round(calc.shoppingDiscount),
+                delivery_discount: Math.round(calc.deliveryDiscount),
                 grand_total: Math.round(calc.grandTotal),
                 dishes: calc.itemsDetail.map(it => ({
                     name: it.dish.name,
@@ -2153,23 +2218,36 @@
                     storage: it.cfg.storage === 'frozen' ? 'Заморозка' : 'Свежее',
                     price: Math.round(it.lineGroceries)
                 }))
-            });
+            };
 
+            // 1. Основной канал Telegram WebApp.sendData (работает при открытии через кнопку клавиатуры /start)
             if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData) {
                 try {
-                    window.Telegram.WebApp.sendData(payload);
+                    window.Telegram.WebApp.sendData(JSON.stringify(orderObj));
                     return;
                 } catch (e) {}
             }
 
-            document.getElementById('order-success-modal').classList.remove('hidden');
-        }
+            // 2. Резервный канал: если приложение открыли по прямой ссылке или через боковую кнопку Menu,
+            // формируем компактный текст заказа и открываем чат с ботом @magiya_vkusa_cheff_bot
+            const lines = [
+                `🔥 НОВЫЙ ЗАКАЗ «МАГИЯ ВКУСА»`,
+                `Формат: ${orderObj.days} дн • ${orderObj.persons} перс (${orderObj.total_servings} порц.)`,
+                `Доставка: ${orderObj.delivery_date}, ${orderObj.delivery_slot} (${orderObj.district})`,
+                ...orderObj.dishes.map(d => `• ${d.name} — ${d.servings} порц. (${d.storage})`),
+                orderObj.discount_total > 0 ? `🎁 Скидка по акции: −${formatIDR(orderObj.discount_total)}` : '',
+                `💰 Итого: ${formatIDR(orderObj.grand_total)}`
+            ].filter(Boolean).join('\n');
 
-        function returnToTelegramChat() {
-            if (window.Telegram && window.Telegram.WebApp) {
-                try { window.Telegram.WebApp.close(); } catch (e) {}
+            const shareUrl = `https://t.me/magiya_vkusa_cheff_bot?text=${encodeURIComponent(lines)}`;
+            if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openTelegramLink) {
+                window.Telegram.WebApp.openTelegramLink(shareUrl);
+                window.Telegram.WebApp.close();
+            } else {
+                window.open(shareUrl, '_blank');
+                closeSuccessModal();
+                showToast('Заказ сформирован для отправки в Telegram ✅');
             }
-            closeSuccessModal();
         }
 
         function closeSuccessModal() {
