@@ -47,6 +47,10 @@
       </div>
 
       <div class="flex items-center gap-2">
+        <button id="adminToggleBtn" onclick="toggleAdminView()" class="hidden px-3 py-2 rounded-xl bg-[#8D5F25] hover:bg-[#744D1D] text-white text-xs font-semibold transition flex items-center gap-1.5 shadow-sm">
+          <span>👨‍🍳</span>
+          <span>Админ-панель</span>
+        </button>
         <button onclick="openTimerModal()" class="px-3 py-2 rounded-xl bg-[#F3EADB] hover:bg-[#E7DAC4] text-[#231D17] text-xs font-semibold transition flex items-center gap-1.5 border border-[#DFCFAE]">
           <span>⏱️</span>
           <span class="hidden sm:inline">Таймер повара</span>
@@ -59,64 +63,116 @@
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 pt-5 space-y-6">
+  <!-- ==================== ПАНЕЛЬ АДМИНИСТРАТОРА И ЛИСТ ЗАКУПКИ ==================== -->
+  <section id="adminPanel" class="hidden max-w-5xl mx-auto px-4 pt-5 pb-12 space-y-5">
+    <div class="bg-[#2B231B] text-[#FCF8F1] rounded-3xl p-5 shadow-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <span class="text-[11px] font-bold uppercase tracking-wider text-[#EFD5A5]">Режим администратора и шеф-повара</span>
+        <h2 id="adminPanelTitle" class="font-serif-brand text-2xl font-bold mt-0.5">Панель управления «Магия вкуса»</h2>
+        <p id="adminPanelSubtitle" class="text-xs text-[#C8B9A6] mt-1">Лист закупки Pepito Market с галочками и счётчик работы повара</p>
+      </div>
+      <button onclick="toggleAdminView(false)" class="self-start sm:self-center px-4 py-2.5 rounded-xl bg-[#C39352] hover:bg-[#B08244] text-[#231D17] text-xs font-bold transition">
+        🍽️ Открыть каталог меню
+      </button>
+    </div>
 
-    <!-- ==================== ПЛАНИРОВЩИК ДНЕЙ И СЕМЬИ ==================== -->
-    <section class="bg-white rounded-3xl border border-[#E7DCCB] p-4 sm:p-6 shadow-[0_8px_30px_rgb(35,29,23,0.04)]">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+    <!-- Живой таймер работы повара -->
+    <div class="bg-white rounded-3xl border border-[#E7DCCB] p-5 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-[#8D5F25]">Шаг 1 • Планировщик рациона</span>
-          <h2 class="text-lg font-bold text-[#231D17]">Дни визита повара и состав семьи</h2>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#8D5F25]">Счётчик времени • 200 000 IDR / час</span>
+          <h3 class="text-lg font-bold text-[#231D17]">⏱️ Таймер работы повара</h3>
         </div>
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FCF8F1] border border-[#E7DCCB] text-xs text-[#5C5043]">
-          <span>Коэффициент на 1 блюдо:</span>
-          <strong id="familyCoefBadge" class="text-[#8D5F25]">4.8 порц.</strong>
-        </div>
+        <span id="liveTimerStatusBadge" class="px-3 py-1 rounded-full bg-[#FCF8F1] border border-[#E7DCCB] text-xs font-semibold text-[#5C5043]">
+          Ожидает старта
+        </span>
       </div>
 
-      <!-- Дни недели -->
-      <div class="mb-5">
-        <p class="text-xs font-medium text-[#6B5D4F] mb-2">Нажмите на день недели, чтобы добавлять блюда именно на него:</p>
-        <div id="daysContainer" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
-          <!-- Генерируется JS -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+        <div class="p-4 rounded-2xl bg-[#FCF8F1] border border-[#E7DCCB] text-center">
+          <p class="text-[11px] uppercase tracking-wider text-[#7A6B5C]">Отработано времени</p>
+          <p id="liveTimerClock" class="text-3xl font-bold font-mono text-[#231D17] mt-1">00:00:00</p>
+          <p id="liveTimerBilling" class="text-xs text-[#8D5F25] font-semibold mt-1">К оплате: 0 IDR</p>
+        </div>
+
+        <div class="flex flex-col gap-2.5">
+          <button id="liveTimerStartBtn" onclick="startLiveChefTimer()" class="w-full py-3.5 rounded-2xl bg-[#2B231B] hover:bg-[#3A2F24] text-[#EFD5A5] font-bold text-sm transition active:scale-95">
+            ▶️ Начать работу повара
+          </button>
+          <button id="liveTimerStopBtn" onclick="stopLiveChefTimer()" class="hidden w-full py-3.5 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm transition active:scale-95">
+            ⏹️ Завершить работу и рассчитать
+          </button>
+          <button id="liveTimerResetBtn" onclick="resetLiveChefTimer()" class="hidden w-full py-2.5 rounded-xl bg-[#FCF8F1] hover:bg-[#F3EADB] border border-[#E7DCCB] text-[#5C5043] font-semibold text-xs transition">
+            🔄 Сбросить таймер
+          </button>
         </div>
       </div>
+    </div>
 
-      <!-- Взрослые и дети -->
+    <!-- Интерактивный лист закупки по текущему заказу -->
+    <div id="adminOrderBox" class="bg-white rounded-3xl border border-[#E7DCCB] p-5 shadow-sm space-y-4">
+      <!-- Генерируется JS -->
+    </div>
+
+    <!-- Сохранённые на устройстве заказы -->
+    <div id="adminHistoryBox" class="hidden bg-white rounded-3xl border border-[#E7DCCB] p-5 shadow-sm space-y-3">
+      <h3 class="text-sm font-bold uppercase tracking-wider text-[#8D5F25]">📋 Недавние заказы на этом устройстве</h3>
+      <div id="adminHistoryList" class="space-y-2"></div>
+    </div>
+  </section>
+
+  <main id="clientMain" class="max-w-5xl mx-auto px-4 pt-5 space-y-6">
+
+    <!-- ==================== СОСТАВ СЕМЬИ И ПОРЦИИ ==================== -->
+    <section class="bg-white rounded-3xl border border-[#E7DCCB] p-4 sm:p-5 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#8D5F25]">Персональный расчёт Pepito Market</span>
+          <h2 class="font-serif-brand text-xl font-bold text-[#231D17] mt-0.5">Для кого готовим?</h2>
+        </div>
+        <span id="familyCoefBadge" class="px-3 py-1.5 rounded-full bg-[#2B231B] text-[#EFD5A5] text-xs font-bold">
+          4.8 порц.
+        </span>
+      </div>
+
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div class="flex items-center justify-between p-3.5 rounded-2xl bg-[#FCF8F1] border border-[#E7DCCB]">
+        <div class="flex items-center justify-between p-3 rounded-2xl bg-[#FCF8F1] border border-[#E7DCCB]">
           <div>
-            <p class="text-sm font-semibold text-[#231D17]">Взрослые</p>
-            <p class="text-[11px] text-[#7A6B5C]">100% стандартной порции</p>
+            <p class="text-sm font-bold text-[#231D17]">Взрослые</p>
+            <p class="text-[11px] text-[#7A6B5C]">1.0 порция на человека</p>
           </div>
-          <div class="flex items-center gap-3">
-            <button onclick="changePeople('adults', -1)" class="w-9 h-9 rounded-xl bg-white border border-[#DFCFAE] text-[#231D17] font-bold text-lg hover:bg-[#F3EADB] active:scale-95 transition">−</button>
-            <span id="adultsCount" class="w-6 text-center font-bold text-base">3</span>
-            <button onclick="changePeople('adults', 1)" class="w-9 h-9 rounded-xl bg-[#2B231B] text-[#EFD5A5] font-bold text-lg hover:bg-[#3A2F24] active:scale-95 transition">+</button>
+          <div class="flex items-center gap-2.5">
+            <button type="button" onclick="changePeople('adults', -1)" class="w-8 h-8 rounded-xl bg-white hover:bg-[#F3EADB] border border-[#E7DCCB] font-bold text-[#231D17] transition">−</button>
+            <span id="adultsCount" class="w-6 text-center font-bold text-sm text-[#231D17]">3</span>
+            <button type="button" onclick="changePeople('adults', 1)" class="w-8 h-8 rounded-xl bg-[#2B231B] hover:bg-[#3A2F24] text-[#EFD5A5] font-bold transition">+</button>
           </div>
         </div>
 
-        <div class="flex items-center justify-between p-3.5 rounded-2xl bg-[#FCF8F1] border border-[#E7DCCB]">
+        <div class="flex items-center justify-between p-3 rounded-2xl bg-[#FCF8F1] border border-[#E7DCCB]">
           <div>
-            <p class="text-sm font-semibold text-[#231D17]">Дети</p>
-            <p class="text-[11px] text-[#7A6B5C]">60% от взрослой порции</p>
+            <p class="text-sm font-bold text-[#231D17]">Дети</p>
+            <p class="text-[11px] text-[#7A6B5C]">0.6 порции на ребёнка</p>
           </div>
-          <div class="flex items-center gap-3">
-            <button onclick="changePeople('kids', -1)" class="w-9 h-9 rounded-xl bg-white border border-[#DFCFAE] text-[#231D17] font-bold text-lg hover:bg-[#F3EADB] active:scale-95 transition">−</button>
-            <span id="kidsCount" class="w-6 text-center font-bold text-base">3</span>
-            <button onclick="changePeople('kids', 1)" class="w-9 h-9 rounded-xl bg-[#2B231B] text-[#EFD5A5] font-bold text-lg hover:bg-[#3A2F24] active:scale-95 transition">+</button>
+          <div class="flex items-center gap-2.5">
+            <button type="button" onclick="changePeople('kids', -1)" class="w-8 h-8 rounded-xl bg-white hover:bg-[#F3EADB] border border-[#E7DCCB] font-bold text-[#231D17] transition">−</button>
+            <span id="kidsCount" class="w-6 text-center font-bold text-sm text-[#231D17]">3</span>
+            <button type="button" onclick="changePeople('kids', 1)" class="w-8 h-8 rounded-xl bg-[#2B231B] hover:bg-[#3A2F24] text-[#EFD5A5] font-bold transition">+</button>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- Мини-сводка активного дня -->
-      <div class="mt-4 pt-4 border-t border-[#F0E6D6] flex flex-wrap items-center justify-between gap-2 text-xs text-[#5C5043]">
+    <!-- ==================== ВЫБОР ДНЯ НЕДЕЛИ ==================== -->
+    <section class="bg-white rounded-3xl border border-[#E7DCCB] p-4 sm:p-5 shadow-sm space-y-3">
+      <div class="flex items-center justify-between gap-2">
         <div>
-          Активный день для добавления: <strong id="activeDayLabel" class="text-[#231D17]">Понедельник</strong>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#8D5F25]">План питания на неделю</span>
+          <h3 id="activeDayLabel" class="text-base font-bold text-[#231D17]">Понедельник</h3>
         </div>
-        <div id="activeDaySummary" class="text-[#8D5F25] font-medium">
-          Пока нет выбранных блюд
-        </div>
+        <span id="activeDaySummary" class="text-xs font-medium text-[#7A6B5C]">Пока нет выбранных блюд</span>
+      </div>
+      <div id="daysContainer" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        <!-- Генерируется JS -->
       </div>
     </section>
 
@@ -161,7 +217,7 @@
   </main>
 
   <!-- ==================== НИЖНЯЯ ПАНЕЛЬ ЗАКАЗА ==================== -->
-  <div class="fixed bottom-0 inset-x-0 z-30 bg-[#2B231B] text-[#FCF8F1] border-t border-[#42362A] shadow-2xl">
+  <div id="clientBottomBar" class="fixed bottom-0 inset-x-0 z-30 bg-[#2B231B] text-[#FCF8F1] border-t border-[#42362A] shadow-2xl">
     <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
       <div>
         <p class="text-[11px] text-[#C8B9A6] uppercase tracking-wider font-medium">
@@ -1345,12 +1401,15 @@
         return;
       }
 
+      const shoppingList = buildShoppingListFromDays(orderDays, coef);
+
       const payload = {
         type: 'personal_chef_order',
         adults: state.adults,
         kids: state.kids,
         coef: coef,
-        days: orderDays
+        days: orderDays,
+        shopping_list: shoppingList
       };
 
       if (window.Telegram && window.Telegram.WebApp) {
@@ -1363,6 +1422,338 @@
 
       closeModal('cartModal');
       showToast('Заказ отправлен шеф-повару в Telegram! ✨');
+    }
+
+    // ==================== ЛОГИКА АДМИН-ПАНЕЛИ, ЛИСТА ЗАКУПКИ И ТАЙМЕРА ====================
+    let adminState = {
+      isAdmin: false,
+      showingAdmin: false,
+      currentOrder: null
+    };
+
+    function buildShoppingListFromDays(orderDays, coef) {
+      const map = new Map();
+      (orderDays || []).forEach(dayEntry => {
+        (dayEntry.items || []).forEach(item => {
+          const dish = DISHES.find(d => d.id === Number(item.id));
+          if (!dish || !dish.ingredients) return;
+          dish.ingredients.forEach(ing => {
+            const key = `${ing.name}__${ing.unit}`;
+            const addQty = Math.round(ing.qty * coef * 10) / 10;
+            const addPrice = Math.round(ing.price * coef);
+            if (!map.has(key)) {
+              map.set(key, { name: ing.name, qty: addQty, unit: ing.unit, price: addPrice });
+            } else {
+              const prev = map.get(key);
+              prev.qty = Math.round((prev.qty + addQty) * 10) / 10;
+              prev.price += addPrice;
+            }
+          });
+        });
+      });
+      return Array.from(map.values()).sort((a, b) => b.price - a.price);
+    }
+
+    function decodeOrderFromUrl(b64) {
+      if (!b64) return null;
+      try {
+        let str = b64.replace(/-/g, '+').replace(/_/g, '/');
+        while (str.length % 4) str += '=';
+        const binary = atob(str);
+        const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+        const jsonStr = new TextDecoder('utf-8').decode(bytes);
+        return JSON.parse(jsonStr);
+      } catch (e) {
+        console.error('Order decode error:', e);
+        return null;
+      }
+    }
+
+    function getCheckedStorageKey(orderId) {
+      return `magiya_vkusa_checked_${orderId}`;
+    }
+
+    function loadCheckedMap(orderId) {
+      try {
+        return JSON.parse(localStorage.getItem(getCheckedStorageKey(orderId)) || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function toggleChecklistItem(orderId, key) {
+      const checked = loadCheckedMap(orderId);
+      checked[key] = !checked[key];
+      try {
+        localStorage.setItem(getCheckedStorageKey(orderId), JSON.stringify(checked));
+      } catch (e) {}
+      renderAdminPanel();
+    }
+
+    function saveOrderToHistory(order) {
+      if (!order || !order.order_id) return;
+      try {
+        const list = JSON.parse(localStorage.getItem('magiya_vkusa_admin_orders') || '[]');
+        const filtered = list.filter(x => x.order_id !== order.order_id);
+        filtered.unshift(order);
+        localStorage.setItem('magiya_vkusa_admin_orders', JSON.stringify(filtered.slice(0, 10)));
+      } catch (e) {}
+    }
+
+    function loadOrderHistory() {
+      try {
+        return JSON.parse(localStorage.getItem('magiya_vkusa_admin_orders') || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function openHistoryOrder(orderId) {
+      const found = loadOrderHistory().find(o => String(o.order_id) === String(orderId));
+      if (found) {
+        adminState.currentOrder = found;
+        renderAdminPanel();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function toggleAdminView(forceShow) {
+      adminState.showingAdmin = typeof forceShow === 'boolean' ? forceShow : !adminState.showingAdmin;
+      const adminEl = document.getElementById('adminPanel');
+      const clientMain = document.getElementById('clientMain');
+      const clientBottom = document.getElementById('clientBottomBar');
+      const toggleBtn = document.getElementById('adminToggleBtn');
+
+      if (adminState.showingAdmin) {
+        adminEl.classList.remove('hidden');
+        clientMain.classList.add('hidden');
+        clientBottom.classList.add('hidden');
+        if (toggleBtn) toggleBtn.innerHTML = '<span>🍽️</span><span>Меню</span>';
+        renderAdminPanel();
+      } else {
+        adminEl.classList.add('hidden');
+        clientMain.classList.remove('hidden');
+        clientBottom.classList.remove('hidden');
+        if (toggleBtn) toggleBtn.innerHTML = '<span>👨‍🍳</span><span>Админ-панель</span>';
+      }
+    }
+
+    function renderAdminPanel() {
+      const box = document.getElementById('adminOrderBox');
+      const order = adminState.currentOrder;
+
+      if (!order) {
+        box.innerHTML = `
+          <div class="text-center py-6 space-y-2">
+            <p class="text-base font-bold text-[#231D17]">🛒 Лист закупки</p>
+            <p class="text-xs text-[#6B5D4F] max-w-md mx-auto">
+              Чтобы открыть список покупок с галочками по конкретному заказу, нажмите кнопку <b>«🛒 Лист закупки (с галочками)»</b> под сообщением нового заказа в Telegram.
+            </p>
+          </div>
+        `;
+      } else {
+        const orderId = order.order_id || '—';
+        const adults = order.adults ?? 2;
+        const kids = order.kids ?? 0;
+        const coef = Number(order.coef || (adults + kids * 0.6).toFixed(1));
+        const shoppingList = buildShoppingListFromDays(order.days || [], coef);
+        const checked = loadCheckedMap(orderId);
+        const boughtCount = shoppingList.filter((item, idx) => checked[`${idx}_${item.name}`]).length;
+        const totalFood = shoppingList.reduce((acc, i) => acc + i.price, 0);
+        const grocery = Math.round(totalFood * 0.06);
+
+        const dishesHtml = (order.days || []).map(dayEntry => {
+          const rows = (dayEntry.items || []).map(it => {
+            const dish = DISHES.find(d => d.id === Number(it.id));
+            const title = dish ? dish.name : (it.name || `Блюдо #${it.id}`);
+            const serving = it.serving || it.s || 'Горячим к столу';
+            return `<li class="text-xs text-[#231D17]">• <strong>${title}</strong> <span class="text-[#7A6B5C]">(${serving})</span></li>`;
+          }).join('');
+          return `
+            <div class="p-3 rounded-2xl bg-[#FCF8F1] border border-[#E7DCCB]">
+              <p class="text-xs font-bold uppercase tracking-wider text-[#8D5F25] mb-1">📅 ${dayEntry.day}</p>
+              <ul class="space-y-1">${rows}</ul>
+            </div>
+          `;
+        }).join('');
+
+        const checklistHtml = shoppingList.map((item, idx) => {
+          const key = `${idx}_${item.name}`;
+          const isDone = Boolean(checked[key]);
+          return `
+            <button
+              type="button"
+              onclick="toggleChecklistItem('${orderId}', '${key.replace(/'/g, "\\'")}')"
+              class="w-full text-left p-3 rounded-2xl border transition flex items-center justify-between gap-3 ${
+                isDone
+                  ? 'bg-emerald-50/70 border-emerald-200 text-[#7A6B5C] line-through'
+                  : 'bg-[#FCF8F1] border-[#E7DCCB] text-[#231D17] hover:bg-[#F3EADB]'
+              }"
+            >
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-6 h-6 shrink-0 rounded-lg border flex items-center justify-center text-xs font-bold ${
+                  isDone ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-white border-[#C39352]'
+                }">${isDone ? '✓' : ''}</span>
+                <div class="min-w-0">
+                  <p class="text-sm font-semibold truncate">${item.name}</p>
+                  <p class="text-[11px] text-[#7A6B5C]">${item.qty} ${item.unit}</p>
+                </div>
+              </div>
+              <strong class="text-xs shrink-0 ${isDone ? 'text-emerald-700' : 'text-[#8D5F25]'}">${formatIDR(item.price)}</strong>
+            </button>
+          `;
+        }).join('');
+
+        box.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#F0E6D6]">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#8D5F25]">Заказ #${orderId}</span>
+              <h3 class="text-lg font-bold text-[#231D17]">🛒 Лист закупки (Pepito Market)</h3>
+              <p class="text-xs text-[#6B5D4F]">Семья: ${adults} взр. + ${kids} дет. (${coef} порц. на блюдо)</p>
+            </div>
+            <span class="px-3 py-1.5 rounded-full bg-[#2B231B] text-[#EFD5A5] text-xs font-bold">
+              Куплено: ${boughtCount} / ${shoppingList.length}
+            </span>
+          </div>
+
+          <div class="space-y-2">
+            ${checklistHtml || '<p class="text-xs text-[#7A6B5C]">Нет позиций для закупки.</p>'}
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-[#FCF8F1] border border-[#E7DCCB] text-xs space-y-1">
+            <div class="flex justify-between"><span>Продукты Pepito:</span><strong>${formatIDR(totalFood)}</strong></div>
+            <div class="flex justify-between"><span>Бакалея (6%):</span><strong>${formatIDR(grocery)}</strong></div>
+            <div class="flex justify-between text-sm pt-1 border-t border-[#E7DCCB]"><span>Итого продукты + бакалея:</span><strong class="text-[#8D5F25]">${formatIDR(totalFood + grocery)}</strong></div>
+          </div>
+
+          <div class="space-y-2 pt-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-[#8D5F25]">🍽️ Состав заказанного меню:</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${dishesHtml}</div>
+          </div>
+        `;
+      }
+
+      // История заказов на устройстве
+      const history = loadOrderHistory();
+      const historyBox = document.getElementById('adminHistoryBox');
+      const historyList = document.getElementById('adminHistoryList');
+      if (history.length > 0 && historyBox && historyList) {
+        historyBox.classList.remove('hidden');
+        historyList.innerHTML = history.map(o => `
+          <button onclick="openHistoryOrder('${o.order_id}')" class="w-full text-left p-3 rounded-2xl bg-[#FCF8F1] hover:bg-[#F3EADB] border border-[#E7DCCB] flex items-center justify-between text-xs transition">
+            <span><strong>Заказ #${o.order_id}</strong> • ${o.adults} взр. + ${o.kids} дет.</span>
+            <span class="text-[#8D5F25] font-semibold">Открыть →</span>
+          </button>
+        `).join('');
+      }
+    }
+
+    // Живой секундомер работы повара в админ-панели (сохраняется в localStorage)
+    let liveTimerInterval = null;
+
+    function calcBilledChefHours(totalMin) {
+      if (totalMin <= 0) return 0;
+      if (totalMin <= 60) return 1;
+      const h = Math.floor(totalMin / 60);
+      const m = totalMin % 60;
+      return m > 30 ? h + 1 : h;
+    }
+
+    function updateLiveChefTimerUI() {
+      const startTs = Number(localStorage.getItem('magiya_vkusa_timer_start') || '0');
+      const stopTs = Number(localStorage.getItem('magiya_vkusa_timer_stop') || '0');
+      const clockEl = document.getElementById('liveTimerClock');
+      const billingEl = document.getElementById('liveTimerBilling');
+      const badgeEl = document.getElementById('liveTimerStatusBadge');
+      const startBtn = document.getElementById('liveTimerStartBtn');
+      const stopBtn = document.getElementById('liveTimerStopBtn');
+      const resetBtn = document.getElementById('liveTimerResetBtn');
+      if (!clockEl) return;
+
+      if (!startTs) {
+        clockEl.textContent = '00:00:00';
+        billingEl.textContent = 'К оплате: 0 IDR';
+        badgeEl.textContent = 'Ожидает старта';
+        startBtn.classList.remove('hidden');
+        stopBtn.classList.add('hidden');
+        resetBtn.classList.add('hidden');
+        return;
+      }
+
+      const endTs = stopTs || Date.now();
+      const diffSec = Math.max(0, Math.floor((endTs - startTs) / 1000));
+      const hh = String(Math.floor(diffSec / 3600)).padStart(2, '0');
+      const mm = String(Math.floor((diffSec % 3600) / 60)).padStart(2, '0');
+      const ss = String(diffSec % 60).padStart(2, '0');
+      const totalMin = Math.max(1, Math.round(diffSec / 60));
+      const billedH = calcBilledChefHours(totalMin);
+
+      clockEl.textContent = `${hh}:${mm}:${ss}`;
+      billingEl.textContent = `К учёту: ${billedH} ч • ${formatIDR(billedH * 200000)}`;
+
+      if (stopTs) {
+        badgeEl.textContent = 'Смена завершена ✅';
+        startBtn.classList.add('hidden');
+        stopBtn.classList.add('hidden');
+        resetBtn.classList.remove('hidden');
+      } else {
+        badgeEl.textContent = 'Идёт работа 🟢';
+        startBtn.classList.add('hidden');
+        stopBtn.classList.remove('hidden');
+        resetBtn.classList.add('hidden');
+      }
+    }
+
+    function startLiveChefTimer() {
+      localStorage.setItem('magiya_vkusa_timer_start', String(Date.now()));
+      localStorage.removeItem('magiya_vkusa_timer_stop');
+      updateLiveChefTimerUI();
+      clearInterval(liveTimerInterval);
+      liveTimerInterval = setInterval(updateLiveChefTimerUI, 1000);
+      showToast('⏱️ Таймер работы повара запущен!');
+    }
+
+    function stopLiveChefTimer() {
+      localStorage.setItem('magiya_vkusa_timer_stop', String(Date.now()));
+      clearInterval(liveTimerInterval);
+      updateLiveChefTimerUI();
+      showToast('⏹️ Смена завершена, сумма рассчитана!');
+    }
+
+    function resetLiveChefTimer() {
+      localStorage.removeItem('magiya_vkusa_timer_start');
+      localStorage.removeItem('magiya_vkusa_timer_stop');
+      clearInterval(liveTimerInterval);
+      updateLiveChefTimerUI();
+    }
+
+    function initAdminMode() {
+      const params = new URLSearchParams(window.location.search);
+      const role = params.get('role');
+      const orderParam = params.get('order');
+
+      if (role === 'admin' || orderParam) {
+        adminState.isAdmin = true;
+        const toggleBtn = document.getElementById('adminToggleBtn');
+        if (toggleBtn) toggleBtn.classList.remove('hidden');
+
+        if (orderParam) {
+          const decoded = decodeOrderFromUrl(orderParam);
+          if (decoded) {
+            adminState.currentOrder = decoded;
+            saveOrderToHistory(decoded);
+          }
+        } else {
+          const history = loadOrderHistory();
+          if (history.length > 0) adminState.currentOrder = history[0];
+        }
+
+        toggleAdminView(true);
+        updateLiveChefTimerUI();
+        if (localStorage.getItem('magiya_vkusa_timer_start') && !localStorage.getItem('magiya_vkusa_timer_stop')) {
+          liveTimerInterval = setInterval(updateLiveChefTimerUI, 1000);
+        }
+      }
     }
 
     if (window.Telegram && window.Telegram.WebApp) {
@@ -1390,6 +1781,7 @@
     renderCategories();
     renderDishes();
     updateTotals();
+    initAdminMode();
   </script>
 </body>
 </html>
